@@ -1,0 +1,107 @@
+// Content model — mirrors the Figma article template's block set exactly.
+// Each day is an ordered list of typed blocks rendered by ArticleRenderer.
+
+export type ResourceLink = {
+  label: string;
+  url?: string;
+  note?: string;
+  /** Resource exists in the real product but has no public URL yet. */
+  comingSoon?: boolean;
+};
+
+export type QuizOption = {
+  id: string;
+  label: string;
+  freeText?: boolean;
+};
+
+export type QuizFollowUp = {
+  optionId: string;
+  body: string;
+  link?: ResourceLink;
+  coversDay?: number;
+};
+
+/** Icons available for the Form list rows (Figma uses Lucide). */
+export type FormIcon = "user" | "mask" | "utensils" | "speech" | "pencil" | "heart";
+
+export type Block =
+  | { type: "summary"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "subheader"; text: string }
+  | {
+      // "Numbered list" card — badges cycle seafoam→clover→grass→lime.
+      type: "numberedList";
+      title: string;
+      optionalText?: string;
+      items: { heading?: string; text: string }[];
+    }
+  | {
+      // "Checklist" card = the interaction. Selecting an option reveals its
+      // honeydew follow-up box beneath it.
+      type: "checklist";
+      title: string;
+      optionalText?: string;
+      options: QuizOption[];
+      followUps: QuizFollowUp[];
+      sharedFollowUp?: { body: string; link?: ResourceLink };
+    }
+  | {
+      // "Form list" card — prompt + icon badge + text input per row.
+      // layout "inline" (default): prompt | badge | input on one row.
+      // layout "stacked": badge + prompt (+ example) above a full-width textarea —
+      // used for worksheets that need real space to write.
+      type: "formList";
+      title: string;
+      optionalText?: string;
+      layout?: "inline" | "stacked";
+      rows: {
+        id: string;
+        prompt: string;
+        icon: FormIcon;
+        placeholder?: string;
+        /** Greyed example shown beneath the prompt. */
+        example?: string;
+      }[];
+    }
+  | {
+      // "Resource list" card — a titled list of outbound resource links/tools
+      // (the course "closer" resources). Not article cards.
+      type: "resourceList";
+      title: string;
+      optionalText?: string;
+      links: ResourceLink[];
+    }
+  | {
+      // "Talking points" card — palomino prompt bubble (left) + seafoam answer
+      // bubbles (right).
+      type: "talkingPoints";
+      title: string;
+      optionalText?: string;
+      groups: { prompt: string; answers: string[] }[];
+    }
+  | { type: "tip"; title?: string; text: string }
+  | {
+      type: "additionalReading";
+      items: {
+        category: string;
+        title: string;
+        description: string;
+        time?: string;
+        url?: string;
+        thumb?: string;
+      }[];
+    }
+  | { type: "sources"; title?: string; items: string[] };
+
+export type Day = {
+  day: number;
+  tabTitle: string;
+  title: string;
+  author: string;
+  reviewedBy: string;
+  readingMinutes: number;
+  /** Hero image path (under /public). */
+  hero?: string;
+  blocks: Block[];
+};

@@ -1,0 +1,147 @@
+import type { Day } from "./types";
+import { BLOG, PROSPER } from "./links";
+
+export const day5: Day = {
+  day: 5,
+  tabTitle: "Common reactions",
+  title: "Handling common reactions",
+  author: "Prosper Health",
+  reviewedBy: "Prosper Clinical Team",
+  readingMinutes: 5,
+  hero: "/img/reading-masking.jpg",
+  blocks: [
+    {
+      type: "summary",
+      text: "Welcome back to the course. People often react based on their own perceptions of what autism is, and that can be outdated or shaped by stereotypes. Their reaction doesn't change what your diagnosis means, and you don't have to defend it. Still, it can help to have a response ready.",
+    },
+    {
+      type: "paragraph",
+      text: "Today, we'll go over 5 common reactions and what you could say in response.",
+    },
+    {
+      type: "talkingPoints",
+      title: "5 common reactions, and what you could say",
+      groups: [
+        {
+          prompt: "“You don't seem autistic.”",
+          answers: [
+            "Autism looks different in adults, and a lot of us learned to hide it.",
+            "Autism doesn't have one look. It's more about how I experience the world.",
+          ],
+        },
+        {
+          prompt: "“Everyone's a little autistic.”",
+          answers: [
+            "Many people experience some traits associated with autism, but autism involves a pattern of characteristics that affects daily life.",
+            "My assessment looked at that broader pattern, not just whether I have individual autistic traits.",
+          ],
+        },
+        {
+          prompt: "“Are you sure? Maybe it's just another mental health issue.”",
+          answers: [
+            "A licensed psychologist did a full assessment.",
+            "I don't need you to agree with my diagnosis, but I'd appreciate you respecting it.",
+          ],
+        },
+        {
+          prompt: "“Did I do something wrong?”",
+          answers: [
+            "No. Autism isn't caused by parenting.",
+            "A lot of adults, especially women, were missed as kids because of how autism was understood back then.",
+            "I'm not looking for anyone to blame. I just want you to understand me better.",
+          ],
+        },
+        {
+          prompt: "“I think I might be autistic too.”",
+          answers: [
+            "That might be worth looking into. Autism often runs in families.",
+            "I'd be happy to talk about that another time. Today, I'd like to focus on what this means for me.",
+          ],
+        },
+      ],
+    },
+    {
+      type: "paragraph",
+      text: "You don't have to defend your diagnosis, answer every question, or continue a conversation that feels uncomfortable.",
+    },
+    {
+      type: "checklist",
+      title: "Your turn",
+      optionalText: "Which reaction worries you most?",
+      options: [
+        { id: "seem", label: "“You don't seem autistic”" },
+        { id: "everyone", label: "“Everyone's a little autistic”" },
+        { id: "sure", label: "“Are you sure it's not something else?”" },
+        { id: "wrong", label: "“Did I do something wrong?”" },
+        { id: "metoo", label: "“I think I might be autistic too”" },
+      ],
+      followUps: [
+        {
+          optionId: "seem",
+          body: "That one comes up a lot. Whatever the person's intention, this response can feel dismissive. This article explains masking, and you can share it with others if you want.",
+          link: { label: "Autism masking", url: BLOG.masking },
+        },
+        {
+          optionId: "everyone",
+          body: "This is usually meant kindly, but it can feel dismissive. This guide explains how autism shows up in adults, and it's easy to share.",
+          link: { label: "Signs of autism in adults", url: BLOG.signs },
+        },
+        {
+          optionId: "sure",
+          body: "Autism and other mental health conditions often show up together, so people sometimes mix them up. This article explains, for example, how autism and anxiety overlap and how they're different.",
+          link: { label: "Autism and anxiety", url: BLOG.anxiety },
+        },
+        {
+          optionId: "wrong",
+          body: "Some parents worry they caused it or missed it. Parenting doesn't cause autism, and this article on the science of autism may help them understand.",
+          link: { label: "Is autism genetic?", url: BLOG.isGenetic },
+        },
+        {
+          optionId: "metoo",
+          body: "Autism often runs in families, so this comes up a lot. If they want to look into it, this article explains how adults get assessed.",
+          link: {
+            label: "How to get tested for autism as an adult",
+            url: BLOG.gettingTested,
+          },
+        },
+      ],
+      sharedFollowUp: {
+        body: "Want to practice? Percy, Prosper's AI assistant, can play the person you're telling and help you plan what to say.",
+        link: {
+          label: "Practice a future conversation with Percy",
+          note: "Opens in your Prosper client portal.",
+          url: PROSPER.percyPractice,
+        },
+      },
+    },
+    {
+      type: "additionalReading",
+      items: [
+        {
+          category: "Article",
+          title: "Autism masking",
+          description:
+            "What masking is, why so many autistic adults do it, and what unmasking can look like.",
+          time: "7 min read",
+          url: BLOG.masking,
+          thumb: "/img/reading-masking.jpg",
+        },
+        {
+          category: "Article",
+          title: "Unraveling autism misconceptions",
+          description:
+            "Clears up common myths about autism — an easy one to share if someone in your life wants to learn more.",
+          time: "6 min read",
+          url: BLOG.misconceptions,
+          thumb: "/img/reading-misconceptions.webp",
+        },
+      ],
+    },
+    {
+      type: "sources",
+      items: [
+        "Telling family and friends about your autism diagnosis (“Reactions you might get”) — Prosper blog",
+      ],
+    },
+  ],
+};

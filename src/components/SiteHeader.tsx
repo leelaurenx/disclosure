@@ -1,0 +1,23 @@
+import { Link } from "react-router-dom";
+
+// Prosper design-system NavHeader — "restricted" (EmptyNavHeader) variant
+// (Figma Client-Experience node 11741:10977): the shared nav shell
+// (border-b border-sand, eggshell bg, 64px tall) with only the logo — no nav
+// tabs and no logout. The logo fits the Figma's 169×34 box (object-contain), so
+// it renders ~169px wide × 20px tall. The inner container matches the page
+// content width so the logo lines up with the article's left gutter.
+export function SiteHeader() {
+  return (
+    <nav className="border-b border-sand bg-eggshell">
+      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center px-5 sm:px-8">
+        <Link to="/" aria-label="Prosper Health" className="flex items-center">
+          <img
+            src="/img/prosper-logo.png"
+            alt="Prosper Health"
+            className="h-5 w-auto"
+          />
+        </Link>
+      </div>
+    </nav>
+  );
+}
