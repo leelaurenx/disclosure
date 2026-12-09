@@ -1,5 +1,6 @@
 import type { Block } from "../../content/types";
 import { ChecklistBlock } from "./ChecklistBlock";
+import { FillInExampleBlock } from "./FillInExampleBlock";
 import { FormListBlock } from "./FormListBlock";
 import { ResourceListBlock } from "./ResourceListBlock";
 import { TalkingPointsBlock } from "./TalkingPointsBlock";
@@ -35,6 +36,8 @@ export function ArticleRenderer({ day, blocks }: { day: number; blocks: Block[] 
             return (
               <FormListBlock key={i} day={day} blockId={blockId} block={block} />
             );
+          case "fillInExample":
+            return <FillInExampleBlock key={i} block={block} />;
           case "talkingPoints":
             return <TalkingPointsBlock key={i} block={block} />;
           case "resourceList":

@@ -23,7 +23,20 @@ export type QuizFollowUp = {
 };
 
 /** Icons available for the Form list rows (Figma uses Lucide). */
-export type FormIcon = "user" | "mask" | "utensils" | "speech" | "pencil" | "heart";
+export type FormIcon =
+  | "user"
+  | "mask"
+  | "utensils"
+  | "speech"
+  | "pencil"
+  | "heart"
+  | "target"
+  | "users"
+  | "share"
+  | "battery"
+  | "scale"
+  | "shield"
+  | "lock";
 
 export type Block =
   | { type: "summary"; text: string }
@@ -71,6 +84,18 @@ export type Block =
       title: string;
       optionalText?: string;
       links: ResourceLink[];
+    }
+  | {
+      // "Fill in the blanks" card — shows sentence frames with the blank filled
+      // in as a disabled example field. A topic switcher cycles the examples.
+      // Pairs with a following editable formList ("Your turn").
+      type: "fillInExample";
+      title: string;
+      optionalText?: string;
+      /** Sentence lead-ins, e.g. "For me, autism means". */
+      frames: string[];
+      /** Each example's completions, aligned index-for-index with `frames`. */
+      examples: { label: string; values: string[] }[];
     }
   | {
       // "Talking points" card — palomino prompt bubble (left) + seafoam answer

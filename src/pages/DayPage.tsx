@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArticleDetails } from "../components/article/ArticleDetails";
 import { ArticleRenderer } from "../components/article/ArticleRenderer";
 import { MyProgress } from "../components/article/MyProgress";
-import { PageTabs } from "../components/article/PageTabs";
+import { DayTabs } from "../components/article/DayTabs";
 import { RelevanceRating } from "../components/article/RelevanceRating";
 import { SiteHeader } from "../components/SiteHeader";
 import { getDay, getMeta, TOTAL_DAYS } from "../content";
@@ -44,7 +44,7 @@ export function DayPage() {
     <div className="min-h-screen bg-eggshell">
       <SiteHeader />
       <main className="mx-auto w-full max-w-[1200px] px-5 py-6 sm:px-8 sm:py-8">
-        <PageTabs current={day} />
+        <DayTabs current={day} />
 
         {!meta ? (
           <p className="mt-8 text-gray-800">That day doesn't exist.</p>

@@ -1,4 +1,18 @@
-import { Heart, Pencil, Speech, Utensils, UserRound, VenetianMask } from "lucide-react";
+import {
+  BatteryMedium,
+  Heart,
+  Lock,
+  Pencil,
+  Scale,
+  Share2,
+  ShieldAlert,
+  Speech,
+  Target,
+  UserRound,
+  Users,
+  Utensils,
+  VenetianMask,
+} from "lucide-react";
 import type { Block, FormIcon } from "../../content/types";
 import { setAnswer, useCourseState } from "../../store/useCourseState";
 import { SectionCard, SectionHeading } from "./primitives";
@@ -10,6 +24,13 @@ const ICONS: Record<FormIcon, typeof UserRound> = {
   speech: Speech,
   pencil: Pencil,
   heart: Heart,
+  target: Target,
+  users: Users,
+  share: Share2,
+  battery: BatteryMedium,
+  scale: Scale,
+  shield: ShieldAlert,
+  lock: Lock,
 };
 
 const INPUT_CLASS =

@@ -8,7 +8,7 @@ export const day2: Day = {
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
   readingMinutes: 4,
-  hero: "/img/reading-relationships.webp",
+  hero: "/img/hero-d2.webp",
   blocks: [
     {
       type: "summary",
@@ -24,34 +24,34 @@ export const day2: Day = {
       optionalText:
         "Questions to ask yourself. There are no wrong answers — jot down whatever comes to mind.",
       rows: [
-        { id: "q1", prompt: "What do I hope to get from telling?", icon: "heart" },
+        { id: "q1", prompt: "What do I hope to get from telling?", icon: "target" },
         {
           id: "q2",
           prompt: "How do I think this person will react?",
-          icon: "speech",
+          icon: "users",
         },
-        { id: "q3", prompt: "How much do I want to share?", icon: "mask" },
+        { id: "q3", prompt: "How much do I want to share?", icon: "share" },
         {
           id: "q4",
           prompt: "Do I have the energy for this right now?",
-          icon: "user",
+          icon: "battery",
         },
         {
           id: "q5",
           prompt: "Am I telling because I want to, or because I feel pressured to?",
-          icon: "pencil",
+          icon: "scale",
         },
         {
           id: "q6",
           prompt:
             "Are there any risks or consequences I need to consider before sharing?",
-          icon: "utensils",
+          icon: "shield",
         },
         {
           id: "q7",
           prompt:
             "Am I comfortable with the possibility that this person might share my diagnosis with someone else?",
-          icon: "heart",
+          icon: "lock",
         },
       ],
     },

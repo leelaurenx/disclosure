@@ -8,7 +8,7 @@ export const day3: Day = {
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
   readingMinutes: 4,
-  hero: "/img/reading-asd.webp",
+  hero: "/img/hero-d3.webp",
   blocks: [
     {
       type: "summary",
@@ -19,27 +19,31 @@ export const day3: Day = {
       text: "Today, we'll look at “need statements”: a simple way to name a need and what helps. Here are a few examples.",
     },
     {
-      type: "talkingPoints",
+      type: "fillInExample",
       title: "Explaining what autism means for you",
       optionalText:
-        "Each example fills in two sentences: “For me, autism means ___” and “It really helps me when ___.”",
-      groups: [
+        "A need statement fills in two sentences. Here's how three people filled them in — switch topics to see each one.",
+      frames: ["For me, autism means", "It really helps me when"],
+      examples: [
         {
-          prompt: "Communication",
-          answers: [
-            "For me, autism means my face doesn't always show what I'm feeling, even when I'm listening closely. It really helps me when people don't make assumptions based on my facial expressions, and instead ask me what I'm thinking directly.",
+          label: "Communication",
+          values: [
+            "my face doesn't always show what I'm feeling, even when I'm listening closely.",
+            "people don't make assumptions based on my facial expressions, and instead ask me what I'm thinking directly.",
           ],
         },
         {
-          prompt: "Routines",
-          answers: [
-            "For me, autism means that last-minute changes to plans are really hard. It really helps me when I get a heads-up as early as possible.",
+          label: "Routines",
+          values: [
+            "last-minute changes to plans are really hard.",
+            "I get a heads-up as early as possible.",
           ],
         },
         {
-          prompt: "Sensory",
-          answers: [
-            "For me, autism means loud or bright places can overwhelm me quickly. It really helps me when I can take a break somewhere quiet with the lights dimmed.",
+          label: "Sensory",
+          values: [
+            "loud or bright places can overwhelm me quickly.",
+            "I can take a break somewhere quiet with the lights dimmed.",
           ],
         },
       ],
@@ -47,7 +51,7 @@ export const day3: Day = {
     {
       type: "formList",
       title: "Your turn",
-      optionalText: "Try finishing one of these sentences.",
+      optionalText: "Now finish the same two sentences for yourself.",
       layout: "stacked",
       rows: [
         {
