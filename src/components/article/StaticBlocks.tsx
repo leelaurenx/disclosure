@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ChevronDown, Clock, Lightbulb } from "lucide-react";
 import type { Block } from "../../content/types";
+import { asset } from "../../lib/asset";
 import { cn } from "../../lib/cn";
 import { SectionCard, SectionHeading } from "./primitives";
 
@@ -100,7 +101,7 @@ export function AdditionalReadingBlock({
           <div
             className="size-[84px] shrink-0 rounded-md bg-cover bg-center"
             style={{
-              backgroundImage: `url(${item.thumb ?? "/img/reading-thumb.png"})`,
+              backgroundImage: `url(${asset(item.thumb ?? "/img/reading-thumb.png")})`,
             }}
           />
           <div className="flex min-w-0 flex-1 flex-col gap-1">

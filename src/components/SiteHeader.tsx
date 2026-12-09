@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { asset } from "../lib/asset";
 
 // Prosper design-system NavHeader — "restricted" (EmptyNavHeader) variant
 // (Figma Client-Experience node 11741:10977): the shared nav shell
@@ -12,7 +13,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center px-5 sm:px-8">
         <Link to="/" aria-label="Prosper Health" className="flex items-center">
           <img
-            src="/img/prosper-logo.png"
+            src={asset("/img/prosper-logo.png")}
             alt="Prosper Health"
             className="h-5 w-auto"
           />

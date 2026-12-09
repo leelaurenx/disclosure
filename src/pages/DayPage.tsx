@@ -8,6 +8,7 @@ import { DayTabs } from "../components/article/DayTabs";
 import { RelevanceRating } from "../components/article/RelevanceRating";
 import { SiteHeader } from "../components/SiteHeader";
 import { getDay, getMeta, TOTAL_DAYS } from "../content";
+import { asset } from "../lib/asset";
 import { Button } from "../ds/Button";
 import { markComplete } from "../store/useCourseState";
 
@@ -115,7 +116,7 @@ function Thumbnail({ hero, className }: { hero?: string; className?: string }) {
         "aspect-[4/3] lg:aspect-square lg:size-[344px] " +
         (className ?? "")
       }
-      style={hero ? { backgroundImage: `url(${hero})` } : undefined}
+      style={hero ? { backgroundImage: `url(${asset(hero)})` } : undefined}
       role="img"
       aria-label="Article illustration"
     />
