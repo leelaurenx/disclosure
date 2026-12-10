@@ -7,7 +7,7 @@ export const day3: Day = {
   title: "How to explain your autism",
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
-  readingMinutes: 4,
+  readingMinutes: 2,
   hero: "/img/hero-d3.webp",
   blocks: [
     {
@@ -93,7 +93,7 @@ export const day3: Day = {
           title: "What is autism spectrum disorder?",
           description:
             "A plain-language overview of autism you can share with the people you tell.",
-          time: "8 min read",
+          time: "13 min read",
           url: BLOG.whatIsAutism,
           thumb: "/img/reading-asd.webp",
         },
@@ -102,7 +102,7 @@ export const day3: Day = {
           title: "Signs of autism in adults",
           description:
             "A neurodivergent-affirming guide to how autism can show up in adults — helpful for explaining your own experience.",
-          time: "9 min read",
+          time: "25 min read",
           url: BLOG.signs,
           thumb: "/img/reading-signs.jpg",
         },

@@ -5,6 +5,18 @@ export type ResourceLink = {
   label: string;
   url?: string;
   note?: string;
+  /** Eyebrow label on the preview card (e.g. "Article"). */
+  category?: string;
+  /** Reading-time estimate shown on the preview card (e.g. "13 min read"). */
+  time?: string;
+  /** Thumbnail shown when the link renders as an article-preview card. */
+  thumb?: string;
+  /**
+   * Exact text of a section/heading on the linked page. When set, the link
+   * deep-links straight to that passage via a URL text fragment (supported in
+   * Chrome/Edge/Safari; other browsers just open the page at the top).
+   */
+  anchorText?: string;
   /** Resource exists in the real product but has no public URL yet. */
   comingSoon?: boolean;
 };

@@ -7,7 +7,7 @@ export const day5: Day = {
   title: "Handling common reactions",
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
-  readingMinutes: 5,
+  readingMinutes: 3,
   hero: "/img/hero-d5.webp",
   blocks: [
     {
@@ -79,29 +79,56 @@ export const day5: Day = {
         {
           optionId: "seem",
           body: "That one comes up a lot. Whatever the person's intention, this response can feel dismissive. This article explains masking, and you can share it with others if you want.",
-          link: { label: "Autism masking", url: BLOG.masking },
+          link: {
+            label: "Autism masking",
+            category: "Article",
+            time: "15 min read",
+            url: BLOG.masking,
+            thumb: "/img/reading-masking.jpg",
+          },
         },
         {
           optionId: "everyone",
           body: "This is usually meant kindly, but it can feel dismissive. This guide explains how autism shows up in adults, and it's easy to share.",
-          link: { label: "Signs of autism in adults", url: BLOG.signs },
+          link: {
+            label: "Signs of autism in adults",
+            category: "Article",
+            time: "25 min read",
+            url: BLOG.signs,
+            thumb: "/img/reading-signs.jpg",
+          },
         },
         {
           optionId: "sure",
           body: "Autism and other mental health conditions often show up together, so people sometimes mix them up. This article explains, for example, how autism and anxiety overlap and how they're different.",
-          link: { label: "Autism and anxiety", url: BLOG.anxiety },
+          link: {
+            label: "Autism and anxiety",
+            category: "Article",
+            time: "13 min read",
+            url: BLOG.anxiety,
+            thumb: "/img/reading-anxiety.jpg",
+          },
         },
         {
           optionId: "wrong",
           body: "Some parents worry they caused it or missed it. Parenting doesn't cause autism, and this article on the science of autism may help them understand.",
-          link: { label: "Is autism genetic?", url: BLOG.isGenetic },
+          link: {
+            label: "Is autism genetic?",
+            category: "Article",
+            time: "12 min read",
+            url: BLOG.isGenetic,
+            thumb: "/img/reading-genetic.jpg",
+          },
         },
         {
           optionId: "metoo",
           body: "Autism often runs in families, so this comes up a lot. If they want to look into it, this article explains how adults get assessed.",
           link: {
             label: "How to get tested for autism as an adult",
+            category: "Article",
+            time: "15 min read",
             url: BLOG.gettingTested,
+            thumb: "/img/reading-tested.jpg",
           },
         },
       ],
@@ -122,7 +149,7 @@ export const day5: Day = {
           title: "Autism masking",
           description:
             "What masking is, why so many autistic adults do it, and what unmasking can look like.",
-          time: "7 min read",
+          time: "15 min read",
           url: BLOG.masking,
           thumb: "/img/reading-masking.jpg",
         },
@@ -131,7 +158,7 @@ export const day5: Day = {
           title: "Unraveling autism misconceptions",
           description:
             "Clears up common myths about autism — an easy one to share if someone in your life wants to learn more.",
-          time: "6 min read",
+          time: "8 min read",
           url: BLOG.misconceptions,
           thumb: "/img/reading-misconceptions.webp",
         },

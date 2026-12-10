@@ -93,7 +93,7 @@ export function CheckIn() {
                       "rounded-xl border-2 p-4 text-left transition-colors",
                       active
                         ? "border-clover bg-honeydew"
-                        : "border-gray-200 bg-white hover:border-grass",
+                        : "border-gray-200 bg-white hover:border-gray-400 hover:bg-gray-50",
                     )}
                   >
                     <span className="font-medium text-black">{opt.label}</span>

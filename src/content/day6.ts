@@ -7,7 +7,7 @@ export const day6: Day = {
   title: "Telling people at work",
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
-  readingMinutes: 5,
+  readingMinutes: 2,
   hero: "/img/hero-d6.webp",
   blocks: [
     {
@@ -65,8 +65,11 @@ export const day6: Day = {
           body: "Good luck! Before deciding what to share, it may help to write down your goal, what information you're comfortable sharing, and one or two things that would help. If it's for school, start with your school's disability services office.",
           link: {
             label: "Autism accommodations at work",
+            category: "Article",
+            time: "9 min read",
             note: "Common accommodations and how to ask for them.",
             url: BLOG.accommodations,
+            thumb: "/img/reading-accommodations.webp",
           },
         },
         {
@@ -74,8 +77,11 @@ export const day6: Day = {
           body: "That's OK, there's no deadline. In the meantime, it can help to notice what's hardest at work or school, so you know what to ask for later.",
           link: {
             label: "Autism accommodations at work",
+            category: "Article",
+            time: "9 min read",
             note: "Common accommodations you could ask for when you're ready.",
             url: BLOG.accommodations,
+            thumb: "/img/reading-accommodations.webp",
           },
         },
         {
@@ -118,7 +124,7 @@ export const day6: Day = {
           title: "Autism in the workplace",
           description:
             "Legal protections for autistic employees, and how to think about disclosure at work.",
-          time: "8 min read",
+          time: "17 min read",
           url: BLOG.autismInWorkplace,
           thumb: "/img/reading-workplace.webp",
         },

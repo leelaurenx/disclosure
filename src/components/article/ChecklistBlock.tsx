@@ -1,31 +1,25 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Block, ResourceLink } from "../../content/types";
 import { cn } from "../../lib/cn";
 import { FormTextarea } from "../../ds/FormTextarea";
 import { setAnswer, useCourseState } from "../../store/useCourseState";
+import { ArticlePreview } from "./ArticlePreview";
 import { SectionCard, SectionHeading } from "./primitives";
 
 function RevealLink({ link }: { link: ResourceLink }) {
-  const href = link.url ?? "#";
   return (
-    <a
-      href={href}
-      target={link.url ? "_blank" : undefined}
-      rel={link.url ? "noreferrer" : undefined}
-      onClick={(e) => !link.url && e.preventDefault()}
-      className="mt-3 flex items-start gap-2 rounded-lg border border-clover/30 bg-white p-3 transition-colors hover:border-clover"
-    >
-      <span className="min-w-0">
-        <span className="flex items-center gap-1 font-semibold text-royal underline underline-offset-2">
-          {link.label}
-          <ArrowUpRight className="size-3.5 shrink-0" />
-        </span>
-        {link.note && (
-          <span className="mt-0.5 block text-sm text-gray-700">{link.note}</span>
-        )}
-      </span>
-    </a>
+    <ArticlePreview
+      className="mt-3"
+      title={link.label}
+      url={link.url}
+      description={link.note}
+      category={link.category}
+      time={link.time}
+      thumb={link.thumb}
+      anchorText={link.anchorText}
+      comingSoon={link.comingSoon}
+    />
   );
 }
 
@@ -73,7 +67,7 @@ export function ChecklistBlock({
                   "flex w-full items-start gap-2 rounded-md p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clover/40",
                   active
                     ? "border-2 border-clover bg-mint"
-                    : "border border-gray-200 bg-white hover:border-grass",
+                    : "border border-gray-200 bg-white hover:border-gray-400 hover:bg-gray-50",
                 )}
               >
                 <span
@@ -103,7 +97,7 @@ export function ChecklistBlock({
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="overflow-hidden pl-8"
+                    className="flex flex-col gap-3 overflow-hidden pl-8"
                   >
                     {opt.freeText && (
                       <FormTextarea

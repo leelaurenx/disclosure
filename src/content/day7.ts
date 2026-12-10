@@ -7,7 +7,7 @@ export const day7: Day = {
   title: "If it doesn't go well, and where to find support",
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
-  readingMinutes: 5,
+  readingMinutes: 2,
   hero: "/img/hero-d7.webp",
   blocks: [
     {
@@ -83,7 +83,7 @@ export const day7: Day = {
           title: "How to set boundaries as an autistic adult",
           description:
             "A guide to boundary-setting as self-advocacy — lowering stress, preventing burnout, and keeping a sense of control.",
-          time: "8 min read",
+          time: "9 min read",
           url: BLOG.boundaries,
           thumb: "/img/reading-boundaries.webp",
         },
@@ -92,7 +92,7 @@ export const day7: Day = {
           title: "Autistic burnout recovery: a realistic, honest guide",
           description:
             "Why these conversations take so much energy, and how to actually rest and recover afterward.",
-          time: "9 min read",
+          time: "14 min read",
           url: BLOG.burnoutRecovery,
           thumb: "/img/reading-burnout.webp",
         },

@@ -7,7 +7,7 @@ export const day2: Day = {
   title: "Is telling worth it for you?",
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
-  readingMinutes: 4,
+  readingMinutes: 3,
   hero: "/img/hero-d2.webp",
   blocks: [
     {
@@ -77,7 +77,10 @@ export const day2: Day = {
           body: "That makes sense, especially if you've spent years masking. It can help to share a moment that makes more sense to you now, like “that's why big parties always wiped me out.”",
           link: {
             label: "Unmasking as an autistic adult",
+            category: "Article",
+            time: "13 min read",
             url: BLOG.unmasking,
+            thumb: "/img/reading-unmasking.png",
           },
         },
         {
@@ -86,8 +89,11 @@ export const day2: Day = {
           coversDay: 3,
           link: {
             label: "Autism and relationships",
+            category: "Article",
+            time: "20 min read",
             note: "More on talking about your needs with the people closest to you.",
             url: BLOG.relationships,
+            thumb: "/img/reading-relationships.webp",
           },
         },
         {
@@ -118,7 +124,7 @@ export const day2: Day = {
           title: "Autism and relationships",
           description:
             "How autism shapes love, family and friendship — and how to talk about your needs with the people closest to you.",
-          time: "7 min read",
+          time: "20 min read",
           url: BLOG.relationships,
           thumb: "/img/reading-relationships.webp",
         },
@@ -127,7 +133,7 @@ export const day2: Day = {
           title: "Unmasking as an autistic adult",
           description:
             "What unmasking is, why it matters, and how to start living more authentically at a pace that feels safe.",
-          time: "6 min read",
+          time: "13 min read",
           url: BLOG.unmasking,
           thumb: "/img/reading-unmasking.png",
         },

@@ -18,7 +18,7 @@ export const day1: Day = {
   title: "Common worries about telling people",
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
-  readingMinutes: 4,
+  readingMinutes: 3,
   hero: "/img/hero-d1.webp",
   blocks: [
     {
@@ -69,8 +69,12 @@ export const day1: Day = {
           coversDay: 4,
           link: {
             label: "Why get an autism diagnosis as an adult",
+            category: "Article",
+            time: "13 min read",
             note: "See the “Family and friends not being accepting” section.",
             url: URLS.diagnosisAsAdult,
+            anchorText: "Family and friends not being accepting",
+            thumb: "/img/reading-diagnosis.webp",
           },
         },
         {
@@ -79,8 +83,12 @@ export const day1: Day = {
           coversDay: 6,
           link: {
             label: "Autism in the workplace",
+            category: "Article",
+            time: "17 min read",
             note: "See the “Legal protections for autistic employees” section.",
             url: URLS.autismInWorkplace,
+            anchorText: "Legal protections for autistic employees",
+            thumb: "/img/reading-workplace.webp",
           },
         },
         {
@@ -88,7 +96,10 @@ export const day1: Day = {
           body: "A lot of people feel this, especially after a late diagnosis. Autism often looks different in adults than the typical stereotypes, and many people learned to hide their traits for years. Your diagnosis came from a full assessment by a licensed psychologist.",
           link: {
             label: "Why autism is often missed until adulthood",
+            category: "Article",
+            time: "15 min read",
             url: URLS.missedUntilAdulthood,
+            thumb: "/img/reading-latediagnosis.jpg",
           },
         },
         {
@@ -96,7 +107,10 @@ export const day1: Day = {
           body: "Stereotypes often come from TV and outdated ideas, and they don't decide what autism means for you. This article clears up common myths about how autism looks in adults, and you can share it with others if you want.",
           link: {
             label: "“High-functioning” autism in adults: traits and misconceptions",
+            category: "Article",
+            time: "12 min read",
             url: URLS.highFunctioning,
+            thumb: "/img/reading-highfunctioning.webp",
           },
         },
         {
@@ -117,7 +131,7 @@ export const day1: Day = {
           title: "Why get an autism diagnosis as an adult",
           description:
             "What a diagnosis can offer later in life, and how to handle family and friends who aren't immediately accepting.",
-          time: "6 min read",
+          time: "13 min read",
           url: URLS.diagnosisAsAdult,
           thumb: "/img/reading-diagnosis.webp",
         },
@@ -126,7 +140,7 @@ export const day1: Day = {
           title: "“High-functioning” autism in adults: traits and misconceptions",
           description:
             "Clearing up common myths about how autism shows up in adults — an easy one to share with the people you tell.",
-          time: "5 min read",
+          time: "12 min read",
           url: URLS.highFunctioning,
           thumb: "/img/reading-highfunctioning.webp",
         },

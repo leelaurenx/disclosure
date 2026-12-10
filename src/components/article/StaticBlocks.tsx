@@ -1,8 +1,8 @@
 import * as React from "react";
-import { ChevronDown, Clock, Lightbulb } from "lucide-react";
+import { ChevronDown, Lightbulb } from "lucide-react";
 import type { Block } from "../../content/types";
-import { asset } from "../../lib/asset";
 import { cn } from "../../lib/cn";
+import { ArticlePreview } from "./ArticlePreview";
 import { SectionCard, SectionHeading } from "./primitives";
 
 const BADGE_COLORS = ["bg-seafoam", "bg-clover", "bg-grass", "bg-lime"];
@@ -90,38 +90,15 @@ export function AdditionalReadingBlock({
         Additional reading
       </h2>
       {block.items.map((item, i) => (
-        <a
+        <ArticlePreview
           key={i}
-          href={item.url ?? "#"}
-          target={item.url ? "_blank" : undefined}
-          rel={item.url ? "noreferrer" : undefined}
-          onClick={(e) => !item.url && e.preventDefault()}
-          className="flex gap-6 rounded-xl border border-gray-200 bg-white p-4 transition-colors hover:border-clover"
-        >
-          <div
-            className="size-[84px] shrink-0 rounded-md bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${asset(item.thumb ?? "/img/reading-thumb.png")})`,
-            }}
-          />
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <p className="text-base font-semibold uppercase leading-[1.2] tracking-[0.16px] text-clover">
-              {item.category}
-            </p>
-            <p className="text-base font-semibold leading-[22px] text-black">
-              {item.title}
-            </p>
-            <p className="line-clamp-2 text-sm leading-[18px] text-gray-800">
-              {item.description}
-            </p>
-            {item.time && (
-              <span className="mt-1 flex items-center gap-1 text-sm text-gray-700">
-                <Clock className="size-4" />
-                {item.time}
-              </span>
-            )}
-          </div>
-        </a>
+          title={item.title}
+          url={item.url}
+          category={item.category}
+          description={item.description}
+          time={item.time}
+          thumb={item.thumb ?? "/img/reading-thumb.png"}
+        />
       ))}
     </div>
   );

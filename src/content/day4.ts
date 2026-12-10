@@ -7,7 +7,7 @@ export const day4: Day = {
   title: "What to say",
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
-  readingMinutes: 4,
+  readingMinutes: 2,
   hero: "/img/hero-d4.webp",
   blocks: [
     {
@@ -68,7 +68,7 @@ export const day4: Day = {
           title: "What is autism spectrum disorder?",
           description:
             "A good place to start if you want something to share with friends or family about what autism means.",
-          time: "8 min read",
+          time: "13 min read",
           url: BLOG.whatIsAutism,
           thumb: "/img/reading-asd.webp",
         },
@@ -77,7 +77,7 @@ export const day4: Day = {
           title: "DEAR MAN: how to ask for what you need",
           description:
             "A DBT skill for asking for what you need and saying no — useful when a conversation feels hard.",
-          time: "7 min read",
+          time: "12 min read",
           url: BLOG.dearMan,
           thumb: "/img/reading-dearman.png",
         },
