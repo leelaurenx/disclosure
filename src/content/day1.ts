@@ -19,7 +19,7 @@ export const day1: Day = {
   author: "Prosper Health",
   reviewedBy: "Prosper Clinical Team",
   readingMinutes: 3,
-  hero: "/img/hero-d1.webp",
+  hero: "/img/hero-d1.jpg",
   blocks: [
     {
       type: "summary",

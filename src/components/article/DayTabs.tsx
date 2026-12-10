@@ -33,7 +33,7 @@ export function DayTabs({
   return (
     <div
       ref={scrollerRef}
-      className="relative flex w-full items-center gap-2 overflow-x-auto rounded-t-md bg-beige px-2 pt-2"
+      className="no-scrollbar relative flex w-full items-center gap-2 overflow-x-auto rounded-t-md bg-beige px-2 pt-2"
     >
       {courseMeta.map((m) => {
         const active = m.day === current;
