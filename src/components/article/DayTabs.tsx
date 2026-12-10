@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import * as React from "react";
 import { Link } from "react-router-dom";
@@ -5,11 +6,13 @@ import { courseMeta } from "../../content";
 import { cn } from "../../lib/cn";
 import { useCourseState } from "../../store/useCourseState";
 
-// The beige folder-style day tab row, shared by the top-of-page nav and the
-// bottom "My progress" block. The active tab is an eggshell tab lifted out of
-// the bar. When the tabs overflow the bar's width, the active tab is scrolled to
-// center so its neighbours (e.g. Day 7 when Day 6 is active) stay visible.
-// With `showChecks`, completed days get a clover check.
+// The beige folder-style day tab row. Styling mirrors the Prosper design system
+// PageTabs component (packages/frontend/src/components/PageTabs): beige bar,
+// eggshell active tab that slides between positions, `hover:bg-suede` on the
+// inactive tabs, and the same type/spacing tokens. Two things the DS component
+// doesn't offer are kept here: a clover completion check on finished days
+// (`showChecks`) and auto-scrolling the active tab to centre when the bar
+// overflows, so neighbours (e.g. Day 7 when Day 6 is active) stay visible.
 export function DayTabs({
   current,
   showChecks = false,
@@ -18,6 +21,7 @@ export function DayTabs({
   showChecks?: boolean;
 }) {
   const { completed } = useCourseState();
+  const layoutId = React.useId();
   const scrollerRef = React.useRef<HTMLDivElement>(null);
   const activeRef = React.useRef<HTMLAnchorElement>(null);
 
@@ -33,7 +37,7 @@ export function DayTabs({
   return (
     <div
       ref={scrollerRef}
-      className="no-scrollbar relative flex w-full items-center gap-2 overflow-x-auto rounded-t-md bg-beige px-2 pt-2"
+      className="no-scrollbar flex w-full max-w-full gap-2 overflow-x-auto rounded-tl-md rounded-tr-md bg-beige px-2 pt-2"
     >
       {courseMeta.map((m) => {
         const active = m.day === current;
@@ -44,14 +48,21 @@ export function DayTabs({
             ref={active ? activeRef : undefined}
             to={`/day/${m.day}`}
             className={cn(
-              "flex h-[34px] shrink-0 items-center gap-1.5 rounded-t-md px-3 py-1.5 text-sm font-medium transition-colors",
-              active
-                ? "bg-eggshell text-black"
-                : "bg-beige text-gray-600 hover:text-gray-800",
+              "relative flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-tl-md rounded-tr-md px-3 py-2 font-figtree text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:min-h-10",
+              active ? "text-black" : "text-gray-800 hover:bg-suede",
             )}
           >
-            {done && <Check className="size-3.5 text-clover" />}
-            Day {m.day}: {m.tabTitle}
+            {active && (
+              <motion.span
+                layoutId={`day-tab-bg-${layoutId}`}
+                className="absolute inset-0 rounded-tl-md rounded-tr-md bg-eggshell"
+                transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
+              />
+            )}
+            {done && <Check className="relative z-10 size-3.5 text-clover" />}
+            <span className="relative z-10">
+              Day {m.day}: {m.tabTitle}
+            </span>
           </Link>
         );
       })}
