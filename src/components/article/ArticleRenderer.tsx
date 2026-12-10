@@ -16,30 +16,16 @@ import {
   TipBlock,
 } from "./StaticBlocks";
 
-// Cards that read as the day's sequence get a numbered "Step N" label.
-const CORE = new Set([
-  "numberedList",
-  "formList",
-  "fillInExample",
-  "talkingPoints",
-  "reactionsPhone",
-  "checklist",
-  "relevance",
-]);
-// Resource lists come after the numbered steps, labeled "Optional".
+// Resource lists come after the core cards, labeled "Optional". The core cards
+// keep only their own unique headings (no "Step N" eyebrow).
 const OPTIONAL = new Set(["resourceList", "additionalReading"]);
 
 export function ArticleRenderer({ day, blocks }: { day: number; blocks: Block[] }) {
-  let step = 0;
   return (
     <div className="flex flex-col gap-4">
       {blocks.map((block, i) => {
         const blockId = `b${i}`;
-        const label = CORE.has(block.type)
-          ? `Step ${++step}`
-          : OPTIONAL.has(block.type)
-            ? "Optional"
-            : undefined;
+        const label = OPTIONAL.has(block.type) ? "Optional" : undefined;
         switch (block.type) {
           case "summary":
             return <SummaryBlock key={i} text={block.text} plan={block.plan} />;
