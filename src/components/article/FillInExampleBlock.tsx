@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Block } from "../../content/types";
 import { FormTextarea } from "../../ds/FormTextarea";
 import { RadioButton } from "../../ds/RadioButton";
-import { SectionCard, SectionHeading } from "./primitives";
+import { SectionCard, SectionHeading, TakeawayStrip } from "./primitives";
 
 // "Fill in the blanks" example card: the DS Select (pill RadioButton) picks the
 // topic, and each sentence frame's completion is shown in a DS form field
@@ -10,8 +10,10 @@ import { SectionCard, SectionHeading } from "./primitives";
 // fields the reader fills in "Your turn" below. Fields auto-size so nothing clips.
 export function FillInExampleBlock({
   block,
+  step,
 }: {
   block: Extract<Block, { type: "fillInExample" }>;
+  step?: string;
 }) {
   const [active, setActive] = React.useState(block.examples[0].label);
   const example =
@@ -28,7 +30,11 @@ export function FillInExampleBlock({
 
   return (
     <SectionCard border="sand">
-      <SectionHeading title={block.title} optionalText={block.optionalText} />
+      <SectionHeading
+        title={block.title}
+        optionalText={block.optionalText}
+        step={step}
+      />
 
       <div className="flex flex-col gap-1.5">
         <span className="text-sm font-semibold text-gray-800">
@@ -64,8 +70,9 @@ export function FillInExampleBlock({
       </div>
 
       <p className="text-sm italic text-gray-700">
-        This is an example — write your own below.
+        This is an example. Write your own below.
       </p>
+      {block.takeaway && <TakeawayStrip>{block.takeaway}</TakeawayStrip>}
     </SectionCard>
   );
 }

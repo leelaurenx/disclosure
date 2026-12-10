@@ -12,17 +12,14 @@ export const day2: Day = {
   blocks: [
     {
       type: "summary",
-      text: "Welcome back to Prosper's course about disclosing autism. Telling people about your diagnosis can bring a lot of good, but it may not be right for everyone. There's no right answer — you can tell everyone, some people and not others, or nobody at all.",
-    },
-    {
-      type: "paragraph",
-      text: "Today, we'll weigh the pros and cons of telling, so you can decide what feels right for you.",
+      text: "Welcome back to Prosper's course about disclosing autism. Telling people about your diagnosis can bring a lot of good, but it may not be right for everyone. There's no right answer. You can tell everyone, some people and not others, or nobody at all.",
+      plan: "Today, we'll weigh the pros and cons of telling, so you can decide what feels right for you.",
     },
     {
       type: "formList",
       title: "Is telling right for you?",
       optionalText:
-        "Questions to ask yourself. There are no wrong answers — jot down whatever comes to mind.",
+        "Questions to ask yourself. There are no wrong answers, jot down whatever comes to mind.",
       rows: [
         { id: "q1", prompt: "What do I hope to get from telling?", icon: "target" },
         {
@@ -54,10 +51,8 @@ export const day2: Day = {
           icon: "lock",
         },
       ],
-    },
-    {
-      type: "paragraph",
-      text: "There's no wrong answer. You can tell some people and not others, and you can always decide later.",
+      takeaway:
+        "There's no wrong answer. You can tell some people and not others, and you can always decide later.",
     },
     {
       type: "checklist",
@@ -98,7 +93,7 @@ export const day2: Day = {
         },
         {
           optionId: "support",
-          body: "It helps to have people in your corner. Many people start with whoever feels safest. Other autistic adults can be a great support too — you can meet other Prosper clients in our Discord community, which has channels for special interests, your area and more.",
+          body: "It helps to have people in your corner. Many people start with whoever feels safest, even if that may not be an obvious choice to others. Other autistic adults can be a great support too. You can meet other Prosper clients in our Discord community, which has channels for special interests, your area and more.",
           link: {
             label: "Prosper Health Discord",
             note: "Invite available from your client portal.",
@@ -116,6 +111,7 @@ export const day2: Day = {
         },
       ],
     },
+    { type: "relevance" },
     {
       type: "additionalReading",
       items: [
@@ -123,7 +119,7 @@ export const day2: Day = {
           category: "Article",
           title: "Autism and relationships",
           description:
-            "How autism shapes love, family and friendship — and how to talk about your needs with the people closest to you.",
+            "How autism shapes love, family and friendship, and how to talk about your needs with the people closest to you.",
           time: "20 min read",
           url: BLOG.relationships,
           thumb: "/img/reading-relationships.webp",
@@ -137,13 +133,6 @@ export const day2: Day = {
           url: BLOG.unmasking,
           thumb: "/img/reading-unmasking.png",
         },
-      ],
-    },
-    {
-      type: "sources",
-      items: [
-        "Pros and cons, tips, and questions-to-consider slides — Prosper Disclosure deck",
-        "Telling family and friends about your autism diagnosis (“Decide who to tell, and why”) — Prosper blog",
       ],
     },
   ],

@@ -6,7 +6,7 @@ import type { Day } from "../../content/types";
 export function ArticleDetails({ day }: { day: Day }) {
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="font-libre-caslon text-[44px] leading-[1.2] tracking-[-0.44px] text-black">
+      <h1 className="font-libre-caslon text-[32px] leading-[1.15] tracking-[-0.44px] text-black sm:text-[44px] sm:leading-[1.2]">
         {day.title}
       </h1>
 

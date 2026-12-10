@@ -4,6 +4,7 @@ import { FormTextarea } from "../ds/FormTextarea";
 import { Button } from "../ds/Button";
 import { cn } from "../lib/cn";
 import { setCheckIn, useCourseState } from "../store/useCourseState";
+import { PrivacyNote } from "../components/article/primitives";
 
 const GOAL_OPTIONS = [
   { id: "achieved", label: "Achieved my goal" },
@@ -69,7 +70,7 @@ export function CheckIn() {
         </h1>
         <p className="mt-3 text-[17px] leading-relaxed text-gray-800">
           Thank you for being part of this course. A few questions to see how it
-          went — your answers help us improve it.
+          went. Your answers help us improve it.
         </p>
 
         <div className="mt-8 flex flex-col gap-6">
@@ -137,10 +138,11 @@ export function CheckIn() {
           <section className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-7">
             <FormTextarea
               label="Were there any questions about disclosure we didn't answer?"
-              placeholder="Optional. We can't give personal advice here, but your answer helps improve future courses."
+              placeholder="Optional. We can't give personal advice here."
               value={checkIn.openQuestions}
               onChange={(e) => setCheckIn({ openQuestions: e.target.value })}
             />
+            <PrivacyNote className="mt-1.5" />
           </section>
 
           <section className="rounded-2xl bg-mint p-6 sm:p-7">

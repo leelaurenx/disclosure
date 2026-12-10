@@ -51,7 +51,9 @@ export type FormIcon =
   | "lock";
 
 export type Block =
-  | { type: "summary"; text: string }
+  // The summary card. `plan` is the "Today, we'll…" line shown at the end of
+  // the card as the plan for the day.
+  | { type: "summary"; text: string; plan?: string }
   | { type: "paragraph"; text: string }
   | { type: "subheader"; text: string }
   | {
@@ -59,6 +61,8 @@ export type Block =
       type: "numberedList";
       title: string;
       optionalText?: string;
+      /** Tinted strip at the bottom of the card summing it up. */
+      takeaway?: string;
       items: { heading?: string; text: string }[];
     }
   | {
@@ -79,6 +83,8 @@ export type Block =
       type: "formList";
       title: string;
       optionalText?: string;
+      /** Tinted strip at the bottom of the card summing it up. */
+      takeaway?: string;
       layout?: "inline" | "stacked";
       rows: {
         id: string;
@@ -104,6 +110,8 @@ export type Block =
       type: "fillInExample";
       title: string;
       optionalText?: string;
+      /** Tinted strip at the bottom of the card summing it up. */
+      takeaway?: string;
       /** Sentence lead-ins, e.g. "For me, autism means". */
       frames: string[];
       /** Each example's completions, aligned index-for-index with `frames`. */
@@ -117,6 +125,29 @@ export type Block =
       optionalText?: string;
       groups: { prompt: string; answers: string[] }[];
     }
+  | {
+      // "Reactions phone" card — a phone mockup with one contact per reaction.
+      // Tapping a contact opens that conversation (their reaction as an incoming
+      // message) with the responses shown as suggested replies.
+      type: "reactionsPhone";
+      title: string;
+      optionalText?: string;
+      takeaway?: string;
+      contacts: { name: string; reaction: string; replies: string[] }[];
+    }
+  | {
+      // "Featured session" card — a stand-out event callout with a sign-up CTA.
+      type: "featuredSession";
+      eyebrow?: string;
+      title: string;
+      body: string;
+      dateNote?: string;
+      cta: { label: string; url: string };
+    }
+  | {
+      // The day's relevance rating, rendered as a numbered step in the sequence.
+      type: "relevance";
+    }
   | { type: "tip"; title?: string; text: string }
   | {
       type: "additionalReading";
@@ -128,8 +159,7 @@ export type Block =
         url?: string;
         thumb?: string;
       }[];
-    }
-  | { type: "sources"; title?: string; items: string[] };
+    };
 
 export type Day = {
   day: number;

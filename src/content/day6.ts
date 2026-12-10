@@ -12,11 +12,8 @@ export const day6: Day = {
   blocks: [
     {
       type: "summary",
-      text: "Welcome back to the course. Telling people at work or school is a separate decision from telling family and friends. It helps to know your goal first — for example, are you hoping for accommodations, or for your team to understand how you work best?",
-    },
-    {
-      type: "paragraph",
-      text: "Today, we'll cover who to tell at work, how to tell them, and the rights that protect you.",
+      text: "Welcome back to the course. Telling people at work or school is a separate decision from telling family and friends. It helps to know your goal first, for example, are you hoping for accommodations, or for your team to understand how you work best?",
+      plan: "Today, we'll cover who to tell at work, how to tell them, and the rights that protect you.",
     },
     {
       type: "numberedList",
@@ -25,29 +22,27 @@ export const day6: Day = {
       items: [
         {
           heading: "Know your goal",
-          text: "Accommodations, understanding, or both.",
+          text: "accommodations, understanding, or both.",
         },
         {
           heading: "Choose who to tell",
-          text: "Find out who handles accommodation requests in your workplace. This may be HR, a supervisor, or a designated accommodations coordinator.",
+          text: "find out who handles accommodation requests in your workplace. This may be HR, a supervisor, or a designated accommodations coordinator.",
         },
         {
           heading: "Put it in writing",
-          text: "An email to HR or your supervisor keeps a record.",
+          text: "an email to HR or your supervisor keeps a record.",
         },
         {
           heading: "Decide how much to share",
-          text: "You can communicate how you work best without disclosing your diagnosis. If you're requesting formal accommodations, you may need to provide information about your disability and related needs.",
+          text: "you can communicate how you work best without disclosing your diagnosis. If you're requesting formal accommodations, you may need to provide information about your disability and related needs.",
         },
         {
           heading: "Know your rights",
-          text: "In the US, the ADA protects qualified employees with disabilities from discrimination in covered workplaces. Employers are generally required to keep disability-related medical information confidential, with limited exceptions.",
+          text: "in the US, the ADA protects qualified employees with disabilities from discrimination in covered workplaces. Employers are generally required to keep disability-related medical information confidential, with limited exceptions.",
         },
       ],
-    },
-    {
-      type: "paragraph",
-      text: "At school? Your school's disability services office should handle accommodations.",
+      takeaway:
+        "At school? Your school's disability services office should handle accommodations.",
     },
     {
       type: "checklist",
@@ -86,7 +81,7 @@ export const day6: Day = {
         },
         {
           optionId: "no",
-          body: "That's a valid choice, and you can change your mind later. You can still share how you work best — like “I do my best work with written instructions” — without mentioning your diagnosis.",
+          body: "That's a valid choice, and you can change your mind later. You can still share how you work best, like “I do my best work with written instructions,” without mentioning your diagnosis.",
         },
         {
           optionId: "na",
@@ -95,6 +90,7 @@ export const day6: Day = {
         },
       ],
     },
+    { type: "relevance" },
     {
       type: "resourceList",
       title: "Three more resources",
@@ -137,14 +133,6 @@ export const day6: Day = {
           url: BLOG.accommodations,
           thumb: "/img/reading-accommodations.webp",
         },
-      ],
-    },
-    {
-      type: "sources",
-      items: [
-        "Workplace slides — Prosper Disclosure deck",
-        "Autism in the workplace (“Legal protections”) — Prosper blog",
-        "Autism accommodations at work (“Managing disclosure at work”) — Prosper blog",
       ],
     },
   ],

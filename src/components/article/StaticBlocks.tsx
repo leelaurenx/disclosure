@@ -1,19 +1,19 @@
-import * as React from "react";
-import { ChevronDown, Lightbulb } from "lucide-react";
+import { Lightbulb } from "lucide-react";
 import type { Block } from "../../content/types";
 import { cn } from "../../lib/cn";
 import { ArticlePreview } from "./ArticlePreview";
-import { SectionCard, SectionHeading } from "./primitives";
+import { SectionCard, SectionHeading, TakeawayStrip } from "./primitives";
 
 const BADGE_COLORS = ["bg-seafoam", "bg-clover", "bg-grass", "bg-lime"];
 
-export function SummaryBlock({ text }: { text: string }) {
+export function SummaryBlock({ text, plan }: { text: string; plan?: string }) {
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white px-6 py-5">
       <p className="text-base font-semibold uppercase leading-[1.2] tracking-[0.16px] text-clover">
         Summary
       </p>
       <p className="text-base leading-[22px] text-black">{text}</p>
+      {plan && <p className="text-base leading-[22px] text-black">{plan}</p>}
     </div>
   );
 }
@@ -32,12 +32,18 @@ export function SubheaderBlock({ text }: { text: string }) {
 
 export function NumberedListBlock({
   block,
+  step,
 }: {
   block: Extract<Block, { type: "numberedList" }>;
+  step?: string;
 }) {
   return (
     <SectionCard border="sand">
-      <SectionHeading title={block.title} optionalText={block.optionalText} />
+      <SectionHeading
+        title={block.title}
+        optionalText={block.optionalText}
+        step={step}
+      />
       <div className="flex flex-col gap-4">
         {block.items.map((item, i) => (
           <div key={i} className="flex items-start gap-2">
@@ -51,13 +57,14 @@ export function NumberedListBlock({
             </span>
             <p className="pt-1 text-base leading-[22px] text-black">
               {item.heading && (
-                <span className="font-semibold">{item.heading}. </span>
+                <span className="font-semibold">{item.heading}: </span>
               )}
               {item.text}
             </p>
           </div>
         ))}
       </div>
+      {block.takeaway && <TakeawayStrip>{block.takeaway}</TakeawayStrip>}
     </SectionCard>
   );
 }
@@ -80,12 +87,19 @@ export function TipBlock({ title = "Tip", text }: { title?: string; text: string
 
 export function AdditionalReadingBlock({
   block,
+  step,
 }: {
   block: Extract<Block, { type: "additionalReading" }>;
+  step?: string;
 }) {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="h-px w-full bg-gray-200" />
+      {step && (
+        <p className="text-sm font-semibold uppercase leading-[1.2] tracking-[0.16px] text-clover">
+          {step}
+        </p>
+      )}
       <h2 className="font-libre-caslon text-[32px] leading-none text-black">
         Additional reading
       </h2>
@@ -100,38 +114,6 @@ export function AdditionalReadingBlock({
           thumb={item.thumb ?? "/img/reading-thumb.png"}
         />
       ))}
-    </div>
-  );
-}
-
-export function SourcesBlock({
-  title = "Sources",
-  items,
-}: {
-  title?: string;
-  items: string[];
-}) {
-  const [open, setOpen] = React.useState(false);
-  return (
-    <div className="w-full border-t border-gray-200 pt-2">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between py-2 text-left"
-      >
-        <span className="font-libre-caslon text-[26px] text-black">{title}</span>
-        <ChevronDown
-          className={cn("size-5 text-gray-700 transition-transform", open && "rotate-180")}
-        />
-      </button>
-      {open && (
-        <ul className="flex flex-col gap-1.5 pb-2 pl-1">
-          {items.map((s, i) => (
-            <li key={i} className="text-sm leading-[18px] text-gray-700">
-              {s}
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }

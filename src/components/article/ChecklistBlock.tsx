@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn";
 import { FormTextarea } from "../../ds/FormTextarea";
 import { setAnswer, useCourseState } from "../../store/useCourseState";
 import { ArticlePreview } from "./ArticlePreview";
-import { SectionCard, SectionHeading } from "./primitives";
+import { PrivacyNote, SectionCard, SectionHeading } from "./primitives";
 
 function RevealLink({ link }: { link: ResourceLink }) {
   return (
@@ -27,10 +27,12 @@ export function ChecklistBlock({
   day,
   blockId,
   block,
+  step,
 }: {
   day: number;
   blockId: string;
   block: Extract<Block, { type: "checklist" }>;
+  step?: string;
 }) {
   const state = useCourseState();
   const key = `${day}:${blockId}`;
@@ -51,7 +53,12 @@ export function ChecklistBlock({
 
   return (
     <SectionCard border="sand">
-      <SectionHeading title={block.title} optionalText={block.optionalText} />
+      <SectionHeading
+        title={block.title}
+        optionalText={block.optionalText}
+        step={step}
+        prominent
+      />
 
       <div role="radiogroup" className="flex flex-col gap-2.5">
         {block.options.map((opt) => {
@@ -100,11 +107,14 @@ export function ChecklistBlock({
                     className="flex flex-col gap-3 overflow-hidden pl-8"
                   >
                     {opt.freeText && (
-                      <FormTextarea
-                        placeholder="Tell us in a few words (optional)"
-                        value={state.answers[`${day}:${otherKey}`] ?? ""}
-                        onChange={(e) => setAnswer(day, otherKey, e.target.value)}
-                      />
+                      <div className="flex flex-col gap-1">
+                        <FormTextarea
+                          placeholder="Tell us in a few words (optional)"
+                          value={state.answers[`${day}:${otherKey}`] ?? ""}
+                          onChange={(e) => setAnswer(day, otherKey, e.target.value)}
+                        />
+                        <PrivacyNote />
+                      </div>
                     )}
                     {followUp && (
                       <div className="rounded-lg bg-honeydew p-4">

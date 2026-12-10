@@ -13,56 +13,58 @@ export const day5: Day = {
     {
       type: "summary",
       text: "Welcome back to the course. People often react based on their own perceptions of what autism is, and that can be outdated or shaped by stereotypes. Their reaction doesn't change what your diagnosis means, and you don't have to defend it. Still, it can help to have a response ready.",
+      plan: "Today, we'll go over 5 common reactions and what you could say in response.",
     },
     {
-      type: "paragraph",
-      text: "Today, we'll go over 5 common reactions and what you could say in response.",
-    },
-    {
-      type: "talkingPoints",
+      type: "reactionsPhone",
       title: "5 common reactions, and what you could say",
-      groups: [
+      optionalText:
+        "Tap a contact to see their reaction and a few things you could say back.",
+      contacts: [
         {
-          prompt: "“You don't seem autistic.”",
-          answers: [
+          name: "Friend",
+          reaction: "“You don't seem autistic.”",
+          replies: [
             "Autism looks different in adults, and a lot of us learned to hide it.",
             "Autism doesn't have one look. It's more about how I experience the world.",
           ],
         },
         {
-          prompt: "“Everyone's a little autistic.”",
-          answers: [
+          name: "Boss",
+          reaction: "“Everyone's a little autistic.”",
+          replies: [
             "Many people experience some traits associated with autism, but autism involves a pattern of characteristics that affects daily life.",
             "My assessment looked at that broader pattern, not just whether I have individual autistic traits.",
           ],
         },
         {
-          prompt: "“Are you sure? Maybe it's just another mental health issue.”",
-          answers: [
+          name: "Dad",
+          reaction: "“Are you sure? Maybe it's just another mental health issue.”",
+          replies: [
             "A licensed psychologist did a full assessment.",
             "I don't need you to agree with my diagnosis, but I'd appreciate you respecting it.",
           ],
         },
         {
-          prompt: "“Did I do something wrong?”",
-          answers: [
+          name: "Mom",
+          reaction: "“Did I do something wrong?”",
+          replies: [
             "No. Autism isn't caused by parenting.",
             "A lot of adults, especially women, were missed as kids because of how autism was understood back then.",
             "I'm not looking for anyone to blame. I just want you to understand me better.",
           ],
         },
         {
-          prompt: "“I think I might be autistic too.”",
-          answers: [
+          name: "Sister",
+          reaction: "“I think I might be autistic too.”",
+          replies: [
             "That might be worth looking into. Autism often runs in families.",
             "I'd be happy to talk about that another time. Today, I'd like to focus on what this means for me.",
           ],
         },
       ],
-    },
-    {
-      type: "paragraph",
-      text: "You don't have to defend your diagnosis, answer every question, or continue a conversation that feels uncomfortable.",
+      takeaway:
+        "You don't have to defend your diagnosis, answer every question, or continue a conversation that feels uncomfortable.",
     },
     {
       type: "checklist",
@@ -141,6 +143,7 @@ export const day5: Day = {
         },
       },
     },
+    { type: "relevance" },
     {
       type: "additionalReading",
       items: [
@@ -157,17 +160,11 @@ export const day5: Day = {
           category: "Article",
           title: "Unraveling autism misconceptions",
           description:
-            "Clears up common myths about autism — an easy one to share if someone in your life wants to learn more.",
+            "Clears up common myths about autism, an easy one to share if someone in your life wants to learn more.",
           time: "8 min read",
           url: BLOG.misconceptions,
           thumb: "/img/reading-misconceptions.webp",
         },
-      ],
-    },
-    {
-      type: "sources",
-      items: [
-        "Telling family and friends about your autism diagnosis (“Reactions you might get”) — Prosper blog",
       ],
     },
   ],

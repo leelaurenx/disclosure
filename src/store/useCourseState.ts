@@ -12,6 +12,8 @@ export type CourseState = {
   relevance: Record<number, number>;
   /** days the reader marked complete */
   completed: number[];
+  /** whether the Day 1 course-intro modal has been dismissed */
+  introSeen: boolean;
   /** end-of-course check-in */
   checkIn: {
     goalProgress: string | null;
@@ -30,6 +32,7 @@ const EMPTY: CourseState = {
   answers: {},
   relevance: {},
   completed: [],
+  introSeen: false,
   checkIn: {
     goalProgress: null,
     identityRating: null,
@@ -70,6 +73,12 @@ export function setAnswer(day: number, blockId: string, value: string) {
 
 export function setRelevance(day: number, value: number) {
   state = { ...state, relevance: { ...state.relevance, [day]: value } };
+  persist();
+}
+
+export function setIntroSeen() {
+  if (state.introSeen) return;
+  state = { ...state, introSeen: true };
   persist();
 }
 

@@ -1,6 +1,5 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
-import { MyProgress } from "../components/article/MyProgress";
 import { SiteHeader } from "../components/SiteHeader";
 import { courseMeta, getDay } from "../content";
 import { Button } from "../ds/Button";
@@ -46,7 +45,7 @@ export function Home() {
             Set your goal for the week
           </h2>
           <p className="mt-1.5 text-sm text-gray-800">
-            In a few words — for example, “decide whether to tell my parents” or
+            In a few words, for example, “decide whether to tell my parents” or
             “figure out what to say to my boss.” We'll check in on it at the end.
           </p>
           <input
@@ -124,10 +123,6 @@ export function Home() {
             })}
           </div>
         </section>
-
-        <div className="mt-8">
-          <MyProgress current={0} />
-        </div>
       </main>
     </div>
   );

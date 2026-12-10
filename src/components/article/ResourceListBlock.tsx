@@ -4,12 +4,18 @@ import { SectionCard, SectionHeading } from "./primitives";
 
 export function ResourceListBlock({
   block,
+  step,
 }: {
   block: Extract<Block, { type: "resourceList" }>;
+  step?: string;
 }) {
   return (
     <SectionCard border="sand">
-      <SectionHeading title={block.title} optionalText={block.optionalText} />
+      <SectionHeading
+        title={block.title}
+        optionalText={block.optionalText}
+        step={step}
+      />
       <div className="flex flex-col gap-2.5">
         {block.links.map((link, i) => (
           <ArticlePreview

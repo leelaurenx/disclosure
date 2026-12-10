@@ -23,11 +23,7 @@ export const day1: Day = {
   blocks: [
     {
       type: "summary",
-      text: "Welcome to Prosper's 7-day course about disclosing autism. Thinking about telling people about your diagnosis can feel challenging — and that's normal. This course will help you think through when, and whether, to disclose. Today, we'll break down some of the common worries Prosper clients have about sharing an autism diagnosis.",
-    },
-    {
-      type: "paragraph",
-      text: "Each day you'll get a short read like this, plus a visual breakdown of the topic. We'll also ask you one optional question. If you answer, you may see resources picked for you.",
+      text: "Today, we'll break down some of the common worries Prosper clients have about disclosing an autism diagnosis.",
     },
     {
       type: "numberedList",
@@ -41,14 +37,15 @@ export const day1: Day = {
         { heading: "Work or school", text: "“Will I be treated differently?”" },
         {
           heading: "Not feeling “autistic enough”",
-          text: "Imposter feelings are common after a late diagnosis.",
+          text: "“Imposter feelings are common after a late diagnosis”",
         },
-        { heading: "Stereotypes", text: "Outdated ideas from TV, school or family." },
+        {
+          heading: "Stereotypes",
+          text: "“Outdated ideas from TV, school or family”",
+        },
       ],
-    },
-    {
-      type: "paragraph",
-      text: "These worries are understandable. You get to decide whether, when, and with whom you share your diagnosis.",
+      takeaway:
+        "These worries are understandable. You get to decide whether, when, and with whom you share your diagnosis.",
     },
     {
       type: "checklist",
@@ -70,7 +67,7 @@ export const day1: Day = {
           link: {
             label: "Why get an autism diagnosis as an adult",
             category: "Article",
-            time: "13 min read",
+            time: "Section: 1 min read",
             note: "See the “Family and friends not being accepting” section.",
             url: URLS.diagnosisAsAdult,
             anchorText: "Family and friends not being accepting",
@@ -79,12 +76,12 @@ export const day1: Day = {
         },
         {
           optionId: "work",
-          body: "That's an understandable concern, and it helps to know your rights. You can communicate many of your needs at work without disclosing your diagnosis. If you're requesting formal accommodations, you may need to provide information about your disability and related needs. Day 6 covers workplace disclosure in more detail.",
+          body: "That's an understandable concern, and it helps to know your rights. You can communicate many of your needs at work without disclosing your diagnosis. If you're requesting formal accommodations, you may need to provide information about your disability and related needs. Day 6 will discuss workplace disclosure in more detail.",
           coversDay: 6,
           link: {
             label: "Autism in the workplace",
             category: "Article",
-            time: "17 min read",
+            time: "Section: 1 min read",
             note: "See the “Legal protections for autistic employees” section.",
             url: URLS.autismInWorkplace,
             anchorText: "Legal protections for autistic employees",
@@ -115,14 +112,11 @@ export const day1: Day = {
         },
         {
           optionId: "other",
-          body: "Thanks for telling us. We can't give personal advice here, but a team member reads every reply and uses it to improve future courses.",
+          body: "Thanks for telling us. We can't give personal advice here.",
         },
       ],
     },
-    {
-      type: "tip",
-      text: "You don't have to tell anyone right away. There's no deadline, and the rest of this course is here when you're ready.",
-    },
+    { type: "relevance" },
     {
       type: "additionalReading",
       items: [
@@ -139,19 +133,11 @@ export const day1: Day = {
           category: "Article",
           title: "“High-functioning” autism in adults: traits and misconceptions",
           description:
-            "Clearing up common myths about how autism shows up in adults — an easy one to share with the people you tell.",
+            "Clearing up common myths about how autism shows up in adults, an easy one to share with the people you tell.",
           time: "12 min read",
           url: URLS.highFunctioning,
           thumb: "/img/reading-highfunctioning.webp",
         },
-      ],
-    },
-    {
-      type: "sources",
-      items: [
-        "“Common Worries” slide — Prosper Disclosure deck",
-        "Why get an autism diagnosis as an adult — Prosper blog",
-        "Telling family and friends about your autism diagnosis — Prosper blog",
       ],
     },
   ],

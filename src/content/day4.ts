@@ -13,10 +13,7 @@ export const day4: Day = {
     {
       type: "summary",
       text: "Welcome back to the course. There's no right or wrong way to tell someone about your diagnosis. You can talk in person, send a text or letter, or share an article or social media post. Many people find writing easier, since you can pick your words and take your time.",
-    },
-    {
-      type: "paragraph",
-      text: "Today, we'll share a simple 3-part script you can fill in for anyone you want to tell. Take your time — you don't have to send it.",
+      plan: "Today, we'll share a simple 3-part script you can fill in for anyone you want to tell. Take your time. You don't have to send it.",
     },
     {
       type: "formList",
@@ -53,6 +50,14 @@ export const day4: Day = {
           icon: "speech",
           placeholder: "It would help me if you…",
         },
+        {
+          id: "private",
+          prompt: "4. Is there anything I want this person to keep private?",
+          example:
+            "Example: I'm comfortable sharing this with you, but I'd prefer that you not tell other people.",
+          icon: "lock",
+          placeholder: "I'd prefer that you…",
+        },
       ],
     },
     {
@@ -60,6 +65,7 @@ export const day4: Day = {
       title: "Nice work",
       text: "Writing it down is a big step, whether or not you send it. You can screenshot this, copy it onto paper, or come back and edit it any time.",
     },
+    { type: "relevance" },
     {
       type: "additionalReading",
       items: [
@@ -76,18 +82,11 @@ export const day4: Day = {
           category: "Article",
           title: "DEAR MAN: how to ask for what you need",
           description:
-            "A DBT skill for asking for what you need and saying no — useful when a conversation feels hard.",
+            "A DBT skill for asking for what you need and saying no, useful when a conversation feels hard.",
           time: "12 min read",
           url: BLOG.dearMan,
           thumb: "/img/reading-dearman.png",
         },
-      ],
-    },
-    {
-      type: "sources",
-      items: [
-        "Telling family and friends about your autism diagnosis (“What to say”) — Prosper blog",
-        "Friends-and-family slide — Prosper Disclosure deck",
       ],
     },
   ],

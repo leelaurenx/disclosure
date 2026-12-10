@@ -37,7 +37,8 @@ export const PROSPER = {
   // Login-gated client portal tools (paths given in the content document).
   percyPractice: "https://app.prosperhealth.io/conversations",
   accommodationLetter: "https://app.prosperhealth.io/accommodations-request",
-  therapy: "https://www.prosperhealth.io/therapy",
+  // The portal page where clients see therapists and book a first session.
+  scheduleTherapy: "https://app.prosperhealth.io/schedule-therapy",
 };
 
 export const EXTERNAL = {

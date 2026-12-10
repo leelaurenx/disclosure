@@ -15,7 +15,12 @@ import {
 } from "lucide-react";
 import type { Block, FormIcon } from "../../content/types";
 import { setAnswer, useCourseState } from "../../store/useCourseState";
-import { SectionCard, SectionHeading } from "./primitives";
+import {
+  PrivacyNote,
+  SectionCard,
+  SectionHeading,
+  TakeawayStrip,
+} from "./primitives";
 
 const ICONS: Record<FormIcon, typeof UserRound> = {
   user: UserRound,
@@ -41,17 +46,25 @@ export function FormListBlock({
   day,
   blockId,
   block,
+  step,
 }: {
   day: number;
   blockId: string;
   block: Extract<Block, { type: "formList" }>;
+  step?: string;
 }) {
   const state = useCourseState();
   const stacked = block.layout === "stacked";
+  const yourTurn = block.title.trim().toLowerCase() === "your turn";
 
   return (
     <SectionCard border="sand">
-      <SectionHeading title={block.title} optionalText={block.optionalText} />
+      <SectionHeading
+        title={block.title}
+        optionalText={block.optionalText}
+        step={step}
+        prominent={yourTurn}
+      />
       <div className="flex flex-col gap-4">
         {block.rows.map((row) => {
           const Icon = ICONS[row.icon];
@@ -87,6 +100,7 @@ export function FormListBlock({
                   value={value}
                   onChange={(e) => onChange(e.target.value)}
                 />
+                <PrivacyNote />
               </div>
             );
           }
@@ -112,6 +126,8 @@ export function FormListBlock({
           );
         })}
       </div>
+      {!stacked && <PrivacyNote />}
+      {block.takeaway && <TakeawayStrip>{block.takeaway}</TakeawayStrip>}
     </SectionCard>
   );
 }

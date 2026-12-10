@@ -2,7 +2,7 @@ import { cn } from "../../lib/cn";
 import { setRelevance, useCourseState } from "../../store/useCourseState";
 import { SectionCard, SectionHeading } from "./primitives";
 
-export function RelevanceRating({ day }: { day: number }) {
+export function RelevanceRating({ day, step }: { day: number; step?: string }) {
   const { relevance } = useCourseState();
   const value = relevance[day];
   return (
@@ -10,6 +10,7 @@ export function RelevanceRating({ day }: { day: number }) {
       <SectionHeading
         title="How relevant was today's content?"
         optionalText="1 is not at all relevant, 10 is very relevant."
+        step={step}
       />
       <div className="flex flex-wrap gap-2">
         {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
@@ -28,7 +29,7 @@ export function RelevanceRating({ day }: { day: number }) {
           </button>
         ))}
       </div>
-      {value && <p className="text-sm font-semibold text-clover">Thanks — saved.</p>}
+      {value && <p className="text-sm font-semibold text-clover">Thanks, saved.</p>}
     </SectionCard>
   );
 }

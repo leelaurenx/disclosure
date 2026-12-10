@@ -10,12 +10,12 @@ import { asset } from "../lib/asset";
 export function SiteHeader() {
   return (
     <nav className="border-b border-sand bg-eggshell">
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center px-5 sm:px-8">
+      <div className="mx-auto flex h-12 w-full max-w-[1200px] items-center px-5 sm:h-16 sm:px-8">
         <Link to="/" aria-label="Prosper Health" className="flex items-center">
           <img
             src={asset("/img/prosper-logo.png")}
             alt="Prosper Health"
-            className="h-5 w-auto"
+            className="h-[18px] w-auto sm:h-5"
           />
         </Link>
       </div>
