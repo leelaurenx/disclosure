@@ -36,19 +36,19 @@ export function ChecklistBlock({
 }) {
   const state = useCourseState();
   const key = `${day}:${blockId}`;
-  // Nothing is preselected: selection comes only from a prior saved answer, and
-  // an empty saved value counts as no selection.
-  const selected = state.answers[key] || undefined;
+  // Multi-select: any number of options can apply. Selections are stored as a
+  // comma-joined list of option ids (a single id stays valid, so older saved
+  // answers still load).
+  const raw = state.answers[key] || "";
+  const selectedIds = raw ? raw.split(",").filter(Boolean) : [];
+  const anySelected = selectedIds.length > 0;
   const otherKey = `${blockId}:other`;
 
-  const followUp = selected
-    ? block.followUps.find((f) => f.optionId === selected)
-    : undefined;
-  const selectedOption = block.options.find((o) => o.id === selected);
-
   function toggle(id: string) {
-    // Click the selected option again to deselect it.
-    setAnswer(day, blockId, selected === id ? "" : id);
+    const next = selectedIds.includes(id)
+      ? selectedIds.filter((x) => x !== id)
+      : [...selectedIds, id];
+    setAnswer(day, blockId, next.join(","));
   }
 
   return (
@@ -60,14 +60,15 @@ export function ChecklistBlock({
         prominent
       />
 
-      <div role="radiogroup" className="flex flex-col gap-2.5">
+      <div role="group" className="flex flex-col gap-2.5">
         {block.options.map((opt) => {
-          const active = selected === opt.id;
+          const active = selectedIds.includes(opt.id);
+          const followUp = block.followUps.find((f) => f.optionId === opt.id);
           return (
             <div key={opt.id} className="flex flex-col gap-2.5">
               <button
                 type="button"
-                role="radio"
+                role="checkbox"
                 aria-checked={active}
                 onClick={() => toggle(opt.id)}
                 className={cn(
@@ -79,7 +80,7 @@ export function ChecklistBlock({
               >
                 <span
                   className={cn(
-                    "mt-[3px] flex size-4 shrink-0 items-center justify-center rounded-full border",
+                    "mt-[3px] flex size-4 shrink-0 items-center justify-center rounded-[5px] border",
                     active ? "border-clover bg-clover" : "border-gray-400 bg-white",
                   )}
                 >
@@ -137,7 +138,7 @@ export function ChecklistBlock({
         })}
       </div>
 
-      {block.sharedFollowUp && selectedOption && (
+      {block.sharedFollowUp && anySelected && (
         <div className="rounded-lg border border-dashed border-grass/60 bg-honeydew/60 p-4">
           <p className="text-base leading-[22px] text-clover">
             {block.sharedFollowUp.body}

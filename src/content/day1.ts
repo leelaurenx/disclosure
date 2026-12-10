@@ -51,7 +51,7 @@ export const day1: Day = {
       type: "checklist",
       title: "Your turn",
       optionalText:
-        "Which worry feels biggest for you right now? Pick one and we'll share something that may help.",
+        "Which worries feel biggest for you right now? Select any that apply and we'll share something that may help.",
       options: [
         { id: "family", label: "How family or friends will react" },
         { id: "work", label: "Being treated differently at work or school" },

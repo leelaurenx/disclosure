@@ -46,7 +46,7 @@ export function NumberedListBlock({
       />
       <div className="flex flex-col gap-4">
         {block.items.map((item, i) => (
-          <div key={i} className="flex items-start gap-2">
+          <div key={i} className="flex items-center gap-2">
             <span
               className={cn(
                 "flex size-10 shrink-0 items-center justify-center rounded-full text-2xl font-semibold text-white",
@@ -55,7 +55,7 @@ export function NumberedListBlock({
             >
               {i + 1}
             </span>
-            <p className="pt-1 text-base leading-[22px] text-black">
+            <p className="text-base leading-[22px] text-black">
               {item.heading && (
                 <span className="font-semibold">{item.heading}: </span>
               )}

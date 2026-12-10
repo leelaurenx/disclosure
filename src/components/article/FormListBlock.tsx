@@ -80,7 +80,7 @@ export function FormListBlock({
           if (stacked) {
             return (
               <div key={row.id} className="flex flex-col gap-2">
-                <div className="flex items-start gap-2">
+                <div className="flex items-center gap-2">
                   {badge}
                   <div className="flex-1">
                     <p className="text-base leading-[22px] text-black">
@@ -106,7 +106,7 @@ export function FormListBlock({
           }
 
           return (
-            <div key={row.id} className="flex items-start gap-2">
+            <div key={row.id} className="flex items-center gap-2">
               <div className="flex-1">
                 <p className="text-base leading-[22px] text-black">{row.prompt}</p>
                 {row.example && (

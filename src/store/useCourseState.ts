@@ -98,6 +98,15 @@ export function resetCourse() {
   persist();
 }
 
+/** True if the reader has typed, selected, or rated anything on this day. */
+export function dayHasContent(s: CourseState, day: number): boolean {
+  const prefix = `${day}:`;
+  const hasAnswer = Object.entries(s.answers).some(
+    ([k, v]) => k.startsWith(prefix) && v.trim() !== "",
+  );
+  return hasAnswer || s.relevance[day] != null;
+}
+
 export function useCourseState(): CourseState {
   return React.useSyncExternalStore(
     (listener) => {

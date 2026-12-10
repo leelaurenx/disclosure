@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, Loader2 } from "lucide-react";
 import * as React from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArticleDetails } from "../components/article/ArticleDetails";
@@ -6,10 +6,11 @@ import { ArticleRenderer } from "../components/article/ArticleRenderer";
 import { DayTabs } from "../components/article/DayTabs";
 import { IntroModal } from "../components/IntroModal";
 import { SiteHeader } from "../components/SiteHeader";
-import { getDay, getMeta, TOTAL_DAYS } from "../content";
+import { courseMeta, getDay, getMeta, TOTAL_DAYS } from "../content";
 import { asset } from "../lib/asset";
+import { downloadDaysPdf } from "../lib/downloadPdf";
 import { Button } from "../ds/Button";
-import { markComplete } from "../store/useCourseState";
+import { dayHasContent, markComplete, useCourseState } from "../store/useCourseState";
 
 export function DayPage() {
   const params = useParams();
@@ -63,8 +64,11 @@ export function DayPage() {
                 <ArticleRenderer day={day} blocks={content.blocks} />
               </div>
 
-              {/* Prev / next */}
-              <div className="mt-6 flex items-center justify-between">
+              {/* Prev / next, with the download button(s) centered between them.
+                  The buttons download a PDF generated entirely in the browser
+                  from this device's saved answers — nothing is uploaded — and
+                  appear only once the reader has added something. */}
+              <div className="mt-6 flex items-center justify-between gap-3">
                 {prev ? (
                   <Button variant="tertiary" size="md" asChild>
                     <Link to={`/day/${prev}`}>
@@ -74,6 +78,7 @@ export function DayPage() {
                 ) : (
                   <span />
                 )}
+                <DownloadButtons day={day} isLast={!next} />
                 {next ? (
                   <Button variant="tertiary" size="md" asChild>
                     <Link to={`/day/${next}`}>
@@ -102,6 +107,67 @@ export function DayPage() {
         {/* Invisible completion marker: finished the day on reaching the end. */}
         <div ref={bottomRef} aria-hidden className="h-px w-full" />
       </main>
+    </div>
+  );
+}
+
+function DownloadButtons({ day, isLast }: { day: number; isLast: boolean }) {
+  const state = useCourseState();
+  const [busy, setBusy] = React.useState<null | "day" | "course">(null);
+
+  const thisDay = dayHasContent(state, day);
+  const anyDay = courseMeta.some((m) => dayHasContent(state, m.day));
+
+  async function run(kind: "day" | "course") {
+    if (busy) return;
+    setBusy(kind);
+    try {
+      if (kind === "day") {
+        await downloadDaysPdf([day], `Prosper-course-Day-${day}.pdf`);
+      } else {
+        const days = courseMeta.map((m) => m.day);
+        await downloadDaysPdf(days, "Prosper-disclosure-course.pdf");
+      }
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  // Only appears once the reader has added something.
+  if (!thisDay && !(isLast && anyDay)) return <span />;
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      {thisDay && (
+        <Button
+          variant="secondary"
+          size="md"
+          disabled={busy !== null}
+          onClick={() => run("day")}
+        >
+          {busy === "day" ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Download className="size-4" />
+          )}
+          Download Day {day}
+        </Button>
+      )}
+      {isLast && anyDay && (
+        <Button
+          variant="primary"
+          size="md"
+          disabled={busy !== null}
+          onClick={() => run("course")}
+        >
+          {busy === "course" ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Download className="size-4" />
+          )}
+          Download course
+        </Button>
+      )}
     </div>
   );
 }
