@@ -354,7 +354,9 @@ function PrintBlock({
     case "tip":
       return (
         <Section eyebrow={block.title ?? "Tip"}>
-          <p className="text-[15px] leading-relaxed text-black">{block.text}</p>
+          <p className="whitespace-pre-line text-[15px] leading-relaxed text-black">
+            {block.text}
+          </p>
         </Section>
       );
   }

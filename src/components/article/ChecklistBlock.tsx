@@ -110,7 +110,7 @@ export function ChecklistBlock({
                     {opt.freeText && (
                       <div className="flex flex-col gap-1">
                         <FormTextarea
-                          placeholder="Tell us in a few words (optional)"
+                          placeholder="Reflect in a few words (optional)"
                           value={state.answers[`${day}:${otherKey}`] ?? ""}
                           onChange={(e) => setAnswer(day, otherKey, e.target.value)}
                         />

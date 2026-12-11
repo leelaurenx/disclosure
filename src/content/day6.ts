@@ -61,7 +61,7 @@ export const day6: Day = {
           link: {
             label: "Autism accommodations at work",
             category: "Article",
-            time: "9 min read",
+            time: "13 min read",
             note: "Common accommodations and how to ask for them.",
             url: BLOG.accommodations,
             thumb: "/img/reading-accommodations.webp",
@@ -73,7 +73,7 @@ export const day6: Day = {
           link: {
             label: "Autism accommodations at work",
             category: "Article",
-            time: "9 min read",
+            time: "13 min read",
             note: "Common accommodations you could ask for when you're ready.",
             url: BLOG.accommodations,
             thumb: "/img/reading-accommodations.webp",
@@ -94,7 +94,7 @@ export const day6: Day = {
     {
       type: "resourceList",
       title: "Three more resources",
-      optionalText: "For thinking about work or school.",
+      optionalText: "For getting support at work or school.",
       links: [
         {
           label: "Navigating disclosure at work or school (JAN)",
@@ -129,7 +129,7 @@ export const day6: Day = {
           title: "Autism accommodations at work: a guide for adults",
           description:
             "Types of accommodations autistic employees can request, and how to ask for them.",
-          time: "9 min read",
+          time: "13 min read",
           url: BLOG.accommodations,
           thumb: "/img/reading-accommodations.webp",
         },

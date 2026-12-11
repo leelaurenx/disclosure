@@ -126,7 +126,7 @@ export function FormListBlock({
           );
         })}
       </div>
-      {!stacked && <PrivacyNote />}
+      {!stacked && <PrivacyNote text="Your answers are private to you." />}
       {block.takeaway && <TakeawayStrip>{block.takeaway}</TakeawayStrip>}
     </SectionCard>
   );

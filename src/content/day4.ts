@@ -83,7 +83,7 @@ export const day4: Day = {
           title: "DEAR MAN: how to ask for what you need",
           description:
             "A DBT skill for asking for what you need and saying no, useful when a conversation feels hard.",
-          time: "12 min read",
+          time: "13 min read",
           url: BLOG.dearMan,
           thumb: "/img/reading-dearman.png",
         },

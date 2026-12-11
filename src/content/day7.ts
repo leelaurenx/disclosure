@@ -45,7 +45,7 @@ export const day7: Day = {
     {
       type: "tip",
       title: "Thank you",
-      text: "Thank you for being part of our beta test of this course, and for reading all week. Moving forward, you don't have to figure this out alone. This afternoon, we'll send a quick check-in to see how the course went for you.",
+      text: "Thank you for being part of our beta test of this course, and for reading all week. This afternoon, we'll send a quick check-in to see how the course went for you.\n\nIf you want to continue the learning, you can sign up below for a live course from Prosper clinicians to learn more about disclosure.",
     },
     {
       type: "featuredSession",
@@ -87,7 +87,7 @@ export const day7: Day = {
           title: "How to set boundaries as an autistic adult",
           description:
             "A guide to boundary-setting as self-advocacy, lowering stress, preventing burnout, and keeping a sense of control.",
-          time: "9 min read",
+          time: "12 min read",
           url: BLOG.boundaries,
           thumb: "/img/reading-boundaries.webp",
         },
@@ -96,7 +96,7 @@ export const day7: Day = {
           title: "Autistic burnout recovery: a realistic, honest guide",
           description:
             "Why these conversations take so much energy, and how to actually rest and recover afterward.",
-          time: "14 min read",
+          time: "13 min read",
           url: BLOG.burnoutRecovery,
           thumb: "/img/reading-burnout.webp",
         },

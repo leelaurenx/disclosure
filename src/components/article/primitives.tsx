@@ -80,10 +80,14 @@ export function TakeawayStrip({ children }: { children: React.ReactNode }) {
 }
 
 /** The reassurance line shown under every field where a client types. */
-export function PrivacyNote({ className }: { className?: string }) {
+export function PrivacyNote({
+  className,
+  text = "Your answers are private to you and not shared with Prosper.",
+}: {
+  className?: string;
+  text?: string;
+}) {
   return (
-    <p className={cn("text-xs leading-4 text-gray-700", className)}>
-      Only saved on this device. No one at Prosper can see it.
-    </p>
+    <p className={cn("text-xs leading-4 text-gray-700", className)}>{text}</p>
   );
 }

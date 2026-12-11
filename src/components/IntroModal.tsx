@@ -68,16 +68,17 @@ export function IntroModal() {
             whether - to disclose.
           </p>
           <p className="text-base leading-[22px] text-black">
-            Each day you'll get a short read like this, plus a visual breakdown
-            of the topic. We'll also ask you one optional question. If you
-            answer, you may see resources picked for you.
+            Each day you'll get a short piece to read, plus an interactive
+            activity to help you explore the topic. We'll also ask you one
+            optional question. If you answer, you may see resources picked for
+            you.
           </p>
           <div className="rounded-lg bg-honeydew p-4">
             <p className="text-sm leading-5 text-gray-800">
-              Anything you type in this course stays on this device. It isn't
-              sent to Prosper, and no one at Prosper can see it. When you tap an
-              answer button, we record which option you chose. This helps us
-              understand how people use the course.
+              Anything you type in this website stays on your device - it is
+              never sent to Prosper. However, when you tap an answer button, we
+              record which option you chose. This helps us understand how people
+              use the course and what options are most valuable to clients.
             </p>
           </div>
         </div>

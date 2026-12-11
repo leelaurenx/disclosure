@@ -79,7 +79,9 @@ export function TipBlock({ title = "Tip", text }: { title?: string; text: string
         <p className="text-base font-semibold uppercase leading-[1.2] tracking-[0.16px] text-black">
           {title}
         </p>
-        <p className="text-base leading-[22px] text-gray-800">{text}</p>
+        <p className="whitespace-pre-line text-base leading-[22px] text-gray-800">
+          {text}
+        </p>
       </div>
     </div>
   );

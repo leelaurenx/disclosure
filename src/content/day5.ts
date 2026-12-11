@@ -17,7 +17,7 @@ export const day5: Day = {
     },
     {
       type: "reactionsPhone",
-      title: "5 common reactions, and what you could say",
+      title: "5 common reactions, and ideas for what you could say",
       optionalText:
         "Tap a contact to see their reaction and a few things you could say back.",
       contacts: [

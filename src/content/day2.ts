@@ -69,7 +69,7 @@ export const day2: Day = {
       followUps: [
         {
           optionId: "understood",
-          body: "That makes sense, especially if you've spent years masking. It can help to share a moment that makes more sense to you now, like “that's why big parties always wiped me out.”",
+          body: "That makes sense, especially if you've spent years masking. It can help to share a past moment that makes more sense to you now, like “that's why big parties always wiped me out.”",
           link: {
             label: "Unmasking as an autistic adult",
             category: "Article",
@@ -80,12 +80,12 @@ export const day2: Day = {
         },
         {
           optionId: "change",
-          body: "A clear ask makes it easier for both of you. Try naming one change, like “please text before you call.” Day 3 will cover how to put a need into words.",
+          body: "A clear ask can make it easier for both of you. Try naming one change, like “please text before you call.” Day 3 will cover how to put a need into words.",
           coversDay: 3,
           link: {
             label: "Autism and relationships",
             category: "Article",
-            time: "20 min read",
+            time: "14 min read",
             note: "More on talking about your needs with the people closest to you.",
             url: BLOG.relationships,
             thumb: "/img/reading-relationships.webp",
@@ -120,7 +120,7 @@ export const day2: Day = {
           title: "Autism and relationships",
           description:
             "How autism shapes love, family and friendship, and how to talk about your needs with the people closest to you.",
-          time: "20 min read",
+          time: "14 min read",
           url: BLOG.relationships,
           thumb: "/img/reading-relationships.webp",
         },

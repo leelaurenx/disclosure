@@ -28,7 +28,7 @@ export const day1: Day = {
     {
       type: "numberedList",
       title: "Common worries",
-      optionalText: "The four we hear most often.",
+      optionalText: "Many Prosper clients express these concerns:",
       items: [
         {
           heading: "How family or friends will react",
@@ -45,13 +45,13 @@ export const day1: Day = {
         },
       ],
       takeaway:
-        "These worries are understandable. You get to decide whether, when, and with whom you share your diagnosis.",
+        "These worries are normal, but you are in control. You get to decide whether, when, and with whom you share your diagnosis.",
     },
     {
       type: "checklist",
       title: "Your turn",
       optionalText:
-        "Which worries feel biggest for you right now? Select any that apply and we'll share something that may help.",
+        "Which worries feel most important for you right now? Select any that apply and we'll share something that may help.",
       options: [
         { id: "family", label: "How family or friends will react" },
         { id: "work", label: "Being treated differently at work or school" },
@@ -124,7 +124,7 @@ export const day1: Day = {
           category: "Article",
           title: "Why get an autism diagnosis as an adult",
           description:
-            "What a diagnosis can offer later in life, and how to handle family and friends who aren't immediately accepting.",
+            "Discusses what a diagnosis can offer later in life, and how to handle family and friends who aren't immediately accepting.",
           time: "13 min read",
           url: URLS.diagnosisAsAdult,
           thumb: "/img/reading-diagnosis.webp",
@@ -133,7 +133,7 @@ export const day1: Day = {
           category: "Article",
           title: "“High-functioning” autism in adults: traits and misconceptions",
           description:
-            "Clearing up common myths about how autism shows up in adults, an easy one to share with the people you tell.",
+            "Clearing up common myths about how autism shows up in adults - this one is great to share with people you may tell.",
           time: "12 min read",
           url: URLS.highFunctioning,
           thumb: "/img/reading-highfunctioning.webp",
