@@ -69,8 +69,8 @@ export const day7: Day = {
         },
         {
           label: "Prosper's Discord community, meet other Prosper clients",
-          note: "Invite available from your client portal.",
-          comingSoon: true,
+          note: "Open invite to the Prosper community.",
+          url: EXTERNAL.discord,
         },
         {
           label: "Therapy with a Prosper therapist who understands autism",

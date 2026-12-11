@@ -46,4 +46,5 @@ export const EXTERNAL = {
   oarAdvocateForYourself: "https://researchautism.org/advocate-for-yourself",
   oarJoiningSupportGroups:
     "https://researchautism.org/oaracle-newsletter/joining-support-groups/",
+  discord: "https://discord.com/invite/6HFm6aQryy",
 };

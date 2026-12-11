@@ -1,5 +1,5 @@
 import type { Day } from "./types";
-import { BLOG } from "./links";
+import { BLOG, EXTERNAL } from "./links";
 
 export const day2: Day = {
   day: 2,
@@ -96,8 +96,8 @@ export const day2: Day = {
           body: "It helps to have people in your corner. Many people start with whoever feels safest, even if that may not be an obvious choice to others. Other autistic adults can be a great support too. You can meet other Prosper clients in our Discord community, which has channels for special interests, your area and more.",
           link: {
             label: "Prosper Health Discord",
-            note: "Invite available from your client portal.",
-            comingSoon: true,
+            note: "Meet other Prosper clients.",
+            url: EXTERNAL.discord,
           },
         },
         {
