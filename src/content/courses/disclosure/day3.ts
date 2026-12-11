@@ -1,4 +1,4 @@
-import type { Day } from "./types";
+import type { Day } from "../../types";
 import { BLOG } from "./links";
 
 export const day3: Day = {

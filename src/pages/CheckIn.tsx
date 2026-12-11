@@ -1,20 +1,11 @@
 import { Link } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
+import { useCourse } from "../content/CourseContext";
 import { FormTextarea } from "../ds/FormTextarea";
 import { Button } from "../ds/Button";
 import { cn } from "../lib/cn";
 import { setCheckIn, useCourseState } from "../store/useCourseState";
 import { PrivacyNote } from "../components/article/primitives";
-
-const GOAL_OPTIONS = [
-  { id: "achieved", label: "Achieved my goal" },
-  {
-    id: "ready",
-    label: "Got ready to achieve it (decided who to tell, or drafted what to say)",
-  },
-  { id: "not-telling", label: "Decided not to tell anyone for now" },
-  { id: "not-yet", label: "Not achieved it yet" },
-];
 
 function Chips({
   count,
@@ -57,34 +48,28 @@ function Chips({
 }
 
 export function CheckIn() {
+  const course = useCourse();
   const state = useCourseState();
-  const { goal, checkIn } = state;
+  const { checkIn } = state;
+  const c = course.checkIn;
 
   return (
     <div className="min-h-screen bg-eggshell">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <p className="text-sm font-medium text-clover">End of course</p>
+        <p className="text-sm font-medium text-clover">{c.eyebrow}</p>
         <h1 className="mt-2 font-libre-caslon text-3xl text-black sm:text-4xl">
-          A quick check-in
+          {c.title}
         </h1>
-        <p className="mt-3 text-[17px] leading-relaxed text-gray-800">
-          Thank you for being part of this course. A few questions to see how it
-          went. Your answers help us improve it.
-        </p>
+        <p className="mt-3 text-[17px] leading-relaxed text-gray-800">{c.intro}</p>
 
         <div className="mt-8 flex flex-col gap-6">
           <section className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-7">
             <h2 className="font-libre-caslon text-xl text-black">
-              Since you started the course, have you…
+              {c.goalHeading}
             </h2>
-            {goal && (
-              <p className="mt-1.5 text-sm text-gray-700">
-                Your goal: <span className="text-black">“{goal}”</span>
-              </p>
-            )}
             <div className="mt-4 flex flex-col gap-2.5">
-              {GOAL_OPTIONS.map((opt) => {
+              {c.goalOptions.map((opt) => {
                 const active = checkIn.goalProgress === opt.id;
                 return (
                   <button
@@ -106,23 +91,22 @@ export function CheckIn() {
 
           <section className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-7">
             <h2 className="font-libre-caslon text-xl text-black">
-              In the last two weeks, how have you felt about your neurodivergent
-              identity?
+              {c.rating.heading}
             </h2>
             <div className="mt-4">
               <Chips
-                count={7}
-                value={checkIn.identityRating}
-                onSelect={(n) => setCheckIn({ identityRating: n })}
-                lowLabel="1 · Extremely poorly"
-                highLabel="7 · Extremely good"
+                count={c.rating.count}
+                value={checkIn.startRating}
+                onSelect={(n) => setCheckIn({ startRating: n })}
+                lowLabel={c.rating.lowLabel}
+                highLabel={c.rating.highLabel}
               />
             </div>
           </section>
 
           <section className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-7">
             <h2 className="font-libre-caslon text-xl text-black">
-              How helpful was the course overall?
+              {c.helpfulnessHeading}
             </h2>
             <div className="mt-4">
               <Chips
@@ -137,8 +121,8 @@ export function CheckIn() {
 
           <section className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-7">
             <FormTextarea
-              label="Were there any questions about disclosure we didn't answer?"
-              placeholder="Optional. We can't give personal advice here."
+              label={c.openQuestionsLabel}
+              placeholder={c.openQuestionsPlaceholder}
               value={checkIn.openQuestions}
               onChange={(e) => setCheckIn({ openQuestions: e.target.value })}
             />
@@ -147,11 +131,9 @@ export function CheckIn() {
 
           <section className="rounded-2xl bg-mint p-6 sm:p-7">
             <h2 className="font-libre-caslon text-xl text-black">
-              Can we schedule a 30-minute feedback call?
+              {c.feedbackHeading}
             </h2>
-            <p className="mt-1.5 text-sm text-gray-800">
-              You'll receive a $25 gift card for your time.
-            </p>
+            <p className="mt-1.5 text-sm text-gray-800">{c.feedbackSub}</p>
             <div className="mt-4 flex gap-2.5">
               {(["yes", "no"] as const).map((v) => (
                 <Button
@@ -169,7 +151,7 @@ export function CheckIn() {
 
         <div className="mt-8 border-t border-sand/60 pt-6">
           <Button asChild variant="tertiary" size="md">
-            <Link to="/">Back to the course</Link>
+            <Link to={`/${course.slug}/day/1`}>Back to the course</Link>
           </Button>
         </div>
       </main>

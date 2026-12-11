@@ -1,50 +1,44 @@
 import * as React from "react";
 
-// localStorage-backed course state: goal, identity rating, per-block answers,
-// per-day relevance rating and completion. Swap for a backend later.
+// localStorage-backed course state: goal, start rating, per-block answers,
+// per-day relevance rating and completion. State is namespaced per course (one
+// localStorage key each), so answers never bleed between courses. The active
+// course is set by CourseProvider via `activateCourse`; every getter/setter
+// operates on whichever course is currently active.
 
 export type CourseState = {
-  goal: string;
-  identityRating: number | null; // 1-7
   /** block answers keyed by `${day}:${blockId}` */
   answers: Record<string, string>;
   /** daily relevance rating keyed by day number, 1-10 */
   relevance: Record<number, number>;
   /** days the reader marked complete */
   completed: number[];
-  /** whether the Day 1 course-intro modal has been dismissed */
-  introSeen: boolean;
   /** end-of-course check-in */
   checkIn: {
     goalProgress: string | null;
-    identityRating: number | null;
+    startRating: number | null;
     helpfulness: number | null; // 1-5
     openQuestions: string;
     feedbackCall: "yes" | "no" | null;
   };
 };
 
-const STORAGE_KEY = "prosper-disclosure-course/v1";
-
 const EMPTY: CourseState = {
-  goal: "",
-  identityRating: null,
   answers: {},
   relevance: {},
   completed: [],
-  introSeen: false,
   checkIn: {
     goalProgress: null,
-    identityRating: null,
+    startRating: null,
     helpfulness: null,
     openQuestions: "",
     feedbackCall: null,
   },
 };
 
-function load(): CourseState {
+function load(key: string): CourseState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return EMPTY;
     return { ...EMPTY, ...JSON.parse(raw) };
   } catch {
@@ -54,47 +48,69 @@ function load(): CourseState {
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
-let state: CourseState = load();
 
-function persist() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+// One state object per course storage key, loaded lazily.
+const states: Record<string, CourseState> = {};
+let activeKey = "";
+
+function ensure(key: string) {
+  if (!(key in states)) states[key] = load(key);
+}
+
+/** Point the store at a course's namespace. Called by CourseProvider during
+ *  render, before children read state. */
+export function activateCourse(key: string) {
+  ensure(key);
+  activeKey = key;
+}
+
+function notify() {
   listeners.forEach((l) => l());
 }
 
+function persist() {
+  localStorage.setItem(activeKey, JSON.stringify(states[activeKey]));
+  notify();
+}
+
 export function setCourseState(update: Partial<CourseState>) {
-  state = { ...state, ...update };
+  states[activeKey] = { ...states[activeKey], ...update };
   persist();
 }
 
 export function setAnswer(day: number, blockId: string, value: string) {
-  state = { ...state, answers: { ...state.answers, [`${day}:${blockId}`]: value } };
+  const s = states[activeKey];
+  states[activeKey] = {
+    ...s,
+    answers: { ...s.answers, [`${day}:${blockId}`]: value },
+  };
   persist();
 }
 
 export function setRelevance(day: number, value: number) {
-  state = { ...state, relevance: { ...state.relevance, [day]: value } };
-  persist();
-}
-
-export function setIntroSeen() {
-  if (state.introSeen) return;
-  state = { ...state, introSeen: true };
+  const s = states[activeKey];
+  states[activeKey] = { ...s, relevance: { ...s.relevance, [day]: value } };
   persist();
 }
 
 export function markComplete(day: number) {
-  if (state.completed.includes(day)) return;
-  state = { ...state, completed: [...state.completed, day].sort((a, b) => a - b) };
+  const s = states[activeKey];
+  if (s.completed.includes(day)) return;
+  states[activeKey] = {
+    ...s,
+    completed: [...s.completed, day].sort((a, b) => a - b),
+  };
   persist();
 }
 
 export function setCheckIn(update: Partial<CourseState["checkIn"]>) {
-  state = { ...state, checkIn: { ...state.checkIn, ...update } };
+  const s = states[activeKey];
+  states[activeKey] = { ...s, checkIn: { ...s.checkIn, ...update } };
   persist();
 }
 
 export function resetCourse() {
-  state = EMPTY;
+  states[activeKey] = EMPTY;
   persist();
 }
 
@@ -113,7 +129,7 @@ export function useCourseState(): CourseState {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    () => state,
-    () => state,
+    () => states[activeKey] ?? EMPTY,
+    () => states[activeKey] ?? EMPTY,
   );
 }
