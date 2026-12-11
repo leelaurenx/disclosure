@@ -41,7 +41,6 @@ export const day5: Day = {
     {
       type: "formList",
       title: "Make it yours",
-      optionalText: "This stays on your device.",
       layout: "stacked",
       rows: [
         {
@@ -101,7 +100,7 @@ export const day5: Day = {
         },
         {
           optionId: "emotional",
-          body: "Emotional recovery can look like venting to someone you trust, journaling or watching something that makes you laugh. If this sounds helpful, think about when you could make time for it this weekend. This guide has more self-care ideas for autistic adults:",
+          body: "Emotional recovery can look like venting to someone you trust, journaling, or watching something that makes you laugh. If this sounds helpful, think about when you could make time for it this weekend. This guide has more self-care ideas for autistic adults:",
           link: {
             label: "Autism and self-care",
             category: "Article",
@@ -112,7 +111,7 @@ export const day5: Day = {
         },
         {
           optionId: "social",
-          body: "The right kind of connection can recharge you, like texting a friend who gets you or chatting with people who share your interests. If this sounds helpful, think about when you could make time for it this weekend. You can meet other Prosper clients in our Discord community, which has channels for special interests, your area and more:",
+          body: "The right kind of connection can recharge you, like texting a friend who gets you or chatting with people who share your interests. If this sounds helpful, think about when you could make time for it this weekend. You can also meet other Prosper clients in our Discord community, which has channels for special interests, your area and more:",
           link: {
             label: "Prosper Health Discord community",
             category: "Community",

@@ -18,7 +18,7 @@ export const day7: Day = {
     {
       type: "formList",
       title: "Keep one change going",
-      optionalText: "A short plan to carry forward. This stays on your device.",
+      optionalText: "A short plan to carry forward.",
       layout: "stacked",
       rows: [
         {

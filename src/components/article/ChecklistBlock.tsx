@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
 import type { Block, ResourceLink } from "../../content/types";
 import { cn } from "../../lib/cn";
+import { useCourse } from "../../content/CourseContext";
 import { FormTextarea } from "../../ds/FormTextarea";
 import { setAnswer, useCourseState } from "../../store/useCourseState";
 import { ArticlePreview } from "./ArticlePreview";
@@ -35,6 +36,7 @@ export function ChecklistBlock({
   step?: string;
 }) {
   const state = useCourseState();
+  const { freeTextPlaceholder } = useCourse();
   const key = `${day}:${blockId}`;
   // Multi-select: any number of options can apply. Selections are stored as a
   // comma-joined list of option ids (a single id stays valid, so older saved
@@ -110,7 +112,7 @@ export function ChecklistBlock({
                     {opt.freeText && (
                       <div className="flex flex-col gap-1">
                         <FormTextarea
-                          placeholder="Tell us in a few words (optional)"
+                          placeholder={freeTextPlaceholder}
                           value={state.answers[`${day}:${otherKey}`] ?? ""}
                           onChange={(e) => setAnswer(day, otherKey, e.target.value)}
                         />

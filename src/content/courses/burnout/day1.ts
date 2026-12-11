@@ -13,13 +13,13 @@ export const day1: Day = {
     {
       type: "summary",
       text: "Welcome to Prosper's 7-day course about autistic burnout. This course will help you understand burnout, explore what drains your energy, and consider what helps you recover. Each day, we'll share some information and an optional question. Based on your answers, we may share additional resources.",
-      plan: "Today, we'll break down what autistic burnout is, and what it isn't.",
+      plan: "Today, we'll break down what autistic burnout is and isn't.",
     },
     {
       type: "gooeyBlobs",
       title: "What is autistic burnout?",
       optionalText:
-        "Burnout can build when life's demands outweigh your energy and support for a long time. It isn't laziness, and it isn't a character flaw. Drag these six signs around — it can show up as any of them.",
+        "Burnout can build when life's demands outweigh your energy and support for a long time. It isn't laziness, and it isn't a character flaw. Explore six signs of autistic burnout below, and reflect on what you relate to the most.",
       items: [
         { text: "Feeling exhausted, even after rest" },
         { text: "Everyday things take much more effort" },
@@ -35,7 +35,7 @@ export const day1: Day = {
       type: "checklist",
       title: "Your turn",
       optionalText:
-        "Which of these, if any, have you noticed in yourself lately? Select any that apply and we'll share something that may help.",
+        "Which of these, if any, have you noticed in yourself lately? Select any that apply and we'll share an optional resource that may help.",
       options: [
         { id: "tired", label: "Tired no matter how much I rest" },
         { id: "effort", label: "Things that used to be easy feel hard" },
@@ -59,7 +59,7 @@ export const day1: Day = {
         },
         {
           optionId: "effort",
-          body: "You're not alone in that. In burnout, things like starting tasks, planning or switching between tasks can take much more effort than they used to. This article shares tools that can make everyday tasks a little easier.",
+          body: "You're not alone in that. In burnout, things like starting tasks, planning, or switching between tasks can take much more effort than they used to. This article shares tools that can make everyday tasks a little easier.",
           link: {
             label: "Executive functioning in autism",
             category: "Article",

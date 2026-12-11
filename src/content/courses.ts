@@ -27,6 +27,10 @@ export type Course = {
   storageKey: string;
   meta: DayMeta[];
   days: Record<number, Day>;
+  /** Reassurance line shown under every field a client types into. */
+  fieldPrivacyNote: string;
+  /** Placeholder for the free-text box revealed under a selected "Your turn" option. */
+  freeTextPlaceholder: string;
   home: {
     eyebrow: string;
     title: string;
@@ -60,6 +64,9 @@ export type Course = {
 const PRIVACY =
   "Anything you type in this course stays on this device. It isn't sent to Prosper, and no one at Prosper can see it. When you tap an answer button, we record which option you chose. This helps us understand how people use the course.";
 
+const BURNOUT_PRIVACY =
+  "Anything you type in this website stays on your device - it is never sent to Prosper. However, when you tap an answer button, we record which option you chose. This helps us understand how people use the course and what options are most valuable to clients.";
+
 export const disclosureCourse: Course = {
   id: "disclosure",
   slug: "disclosure",
@@ -67,6 +74,8 @@ export const disclosureCourse: Course = {
   storageKey: "prosper-course/disclosure/v1",
   meta: disclosureMeta,
   days: disclosureDays,
+  fieldPrivacyNote: "Only saved on this device. No one at Prosper can see it.",
+  freeTextPlaceholder: "Tell us in a few words (optional)",
   home: {
     eyebrow: "A 7-day course",
     title: "Telling people about your diagnosis",
@@ -132,6 +141,8 @@ export const burnoutCourse: Course = {
   storageKey: "prosper-course/burnout/v1",
   meta: burnoutMeta,
   days: burnoutDays,
+  fieldPrivacyNote: "Your answers are private to you and not shared with Prosper.",
+  freeTextPlaceholder: "Reflect in a few words (optional)",
   home: {
     eyebrow: "A 7-day course",
     title: "Understanding autistic burnout",
@@ -154,10 +165,10 @@ export const burnoutCourse: Course = {
   intro: {
     title: "Welcome to the course",
     paragraphs: [
-      "Welcome to Prosper's 7-day course about autistic burnout. After an autism diagnosis, many people realize they've been running on empty for a long time - and that's common. This course will help you understand burnout and explore what helps you recover and protect your energy.",
-      "Each day you'll get a short read like this, plus a visual breakdown of the topic. We'll also ask you one optional question. If you answer, you may see resources picked for you.",
+      "Welcome to Prosper's 7-day course about autistic burnout. After an autism diagnosis, many people realize they've been running on empty for a long time. This course will help you understand burnout and explore what helps you recover and protect your energy.",
+      "Each day you'll get a short piece to read, plus an interactive activity to help you explore the topic. We'll also ask you one optional question. If you answer, you may see resources picked for you.",
     ],
-    privacy: PRIVACY,
+    privacy: BURNOUT_PRIVACY,
   },
   checkIn: {
     eyebrow: "End of course",

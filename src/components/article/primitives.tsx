@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "../../lib/cn";
+import { useCourse } from "../../content/CourseContext";
 
 /** The shared card used by Checklist / Numbered list / Form list / Talking
  *  points — white, 1px border (sand by default), 12px radius, 24px padding. */
@@ -81,9 +82,10 @@ export function TakeawayStrip({ children }: { children: React.ReactNode }) {
 
 /** The reassurance line shown under every field where a client types. */
 export function PrivacyNote({ className }: { className?: string }) {
+  const { fieldPrivacyNote } = useCourse();
   return (
     <p className={cn("text-xs leading-4 text-gray-700", className)}>
-      Only saved on this device. No one at Prosper can see it.
+      {fieldPrivacyNote}
     </p>
   );
 }

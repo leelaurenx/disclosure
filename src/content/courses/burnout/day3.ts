@@ -12,7 +12,7 @@ export const day3: Day = {
   blocks: [
     {
       type: "summary",
-      text: "Welcome back to the course. Burnout usually builds from many things adding up, not one single cause. And different things use up different kinds of energy, so what wears you out may not be what wears someone else out.",
+      text: "Welcome back to the course. Burnout usually builds from many things adding up, not one single cause. Different things use up different kinds of energy, so what wears you out may not be what wears someone else out.",
       plan: "Today, we'll look at some common contributors to burnout, so you can spot which ones are draining you.",
     },
     {
@@ -45,7 +45,7 @@ export const day3: Day = {
       type: "spoonBudget",
       title: "How many spoons today?",
       optionalText:
-        "“Spoon theory” is a way to picture limited energy: you start the day with a set number of spoons, and everything you do spends some. Tap what's on your day and watch them go.",
+        "“Spoon theory” is a way to picture limited energy: you start the day with a set number of spoons, and everything you do spends some. Tap what's on your plate today, and watch them go.",
       total: 12,
       activities: [
         { id: "ready", label: "Get up & ready", cost: 1 },
@@ -63,7 +63,6 @@ export const day3: Day = {
     {
       type: "formList",
       title: "Make it yours",
-      optionalText: "This stays on your device.",
       layout: "stacked",
       rows: [
         {
@@ -114,7 +113,7 @@ export const day3: Day = {
         },
         {
           optionId: "sensory",
-          body: "Sensory input can drain your energy fast, especially when you can't get away from it. Small changes, like headphones or dimmer lights, can make a difference. Day 5 will cover sensory resets, and this article has more ideas for coping with sensory overload:",
+          body: "Sensory input can drain your energy fast, especially when you can't get away from it. Small changes, like headphones or dimmer lights, can make a difference. Day 5 will cover sensory resets, but this article has more ideas for coping with sensory overload:",
           coversDay: 5,
           link: {
             label: "How to deal with sensory overload in autistic adults",
@@ -126,7 +125,7 @@ export const day3: Day = {
         },
         {
           optionId: "work",
-          body: "Work and school can take a lot out of you, especially when the setup doesn't fit how you work best. Accommodations can lower some of those demands. This guide covers common ones and how to ask for them. If it's for school, your school's disability services office can help.",
+          body: "Work and school can take a lot out of you, especially when the setup doesn't fit how you work best. Accommodations can lower some of those demands. This guide covers common ones and how to ask for them:",
           link: {
             label: "Autism accommodations at work",
             category: "Article",

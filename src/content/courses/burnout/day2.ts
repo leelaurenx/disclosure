@@ -19,7 +19,7 @@ export const day2: Day = {
       type: "checklist",
       title: "My early warning signs",
       optionalText:
-        "Check any that sound like you — these become yours to watch for. It's OK if you're not sure yet.",
+        "Check any that sound like you. It's OK if you're not sure yet.",
       options: [
         { id: "recover", label: "I need longer to recover after plans" },
         { id: "irritable", label: "I'm more irritable or on edge" },
@@ -34,7 +34,7 @@ export const day2: Day = {
     {
       type: "formList",
       title: "Make it yours",
-      optionalText: "Add your own. This stays on your device.",
+      optionalText: "Add your own.",
       layout: "stacked",
       rows: [
         {
@@ -57,7 +57,7 @@ export const day2: Day = {
       optionalText:
         "Have you noticed any changes in how you feel or function when demands are becoming too much?",
       options: [
-        { id: "yes", label: "Yes — I've noticed some changes", freeText: true },
+        { id: "yes", label: "Yes, I have noticed some changes", freeText: true },
         { id: "notsure", label: "I'm not sure" },
       ],
       followUps: [

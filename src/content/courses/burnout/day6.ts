@@ -19,7 +19,7 @@ export const day6: Day = {
       type: "formList",
       title: "My plan for a big event",
       optionalText:
-        "Fill in what you can. This stays on your device — write as much or as little as you like.",
+        "Fill in what you can. Write as much or as little as you like.",
       layout: "stacked",
       takeaway: "Progress, not perfection. Try one thing and see how it goes.",
       rows: [

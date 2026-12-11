@@ -29,6 +29,12 @@ export function CourseProvider({
     if (storageKey) activateCourse(storageKey);
   }, [storageKey]);
 
+  // Keep the browser tab title in sync with the active course.
+  const docTitle = course && `Prosper Health · ${course.home.title}`;
+  React.useEffect(() => {
+    if (docTitle) document.title = docTitle;
+  }, [docTitle]);
+
   if (!course) return <Navigate to="/" replace />;
 
   const basePath = fixedSlug != null ? "" : `/${course.slug}`;

@@ -38,7 +38,6 @@ export const day4: Day = {
     {
       type: "formList",
       title: "Make it yours",
-      optionalText: "This stays on your device.",
       layout: "stacked",
       rows: [
         {
@@ -61,7 +60,7 @@ export const day4: Day = {
       optionalText:
         "Is there one thing you could drop, shrink or share this week?",
       options: [
-        { id: "yes", label: "Yes — there's one thing", freeText: true },
+        { id: "yes", label: "Yes", freeText: true },
         { id: "notsure", label: "I'm not sure" },
       ],
       followUps: [
