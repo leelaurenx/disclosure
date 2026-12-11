@@ -56,8 +56,9 @@ export type Course = {
     helpfulnessHeading: string;
     openQuestionsLabel: string;
     openQuestionsPlaceholder: string;
-    feedbackHeading: string;
-    feedbackSub: string;
+    /** The optional end-of-course feedback-call ask. Omit to hide the section. */
+    feedbackHeading?: string;
+    feedbackSub?: string;
   };
 };
 
@@ -195,8 +196,6 @@ export const burnoutCourse: Course = {
     helpfulnessHeading: "How helpful was the course overall?",
     openQuestionsLabel: "Were there any questions about burnout we didn't answer?",
     openQuestionsPlaceholder: "Optional. We can't give personal advice here.",
-    feedbackHeading: "Can we schedule a 30-minute feedback call?",
-    feedbackSub: "You'll receive a $25 gift card for your time.",
   },
 };
 

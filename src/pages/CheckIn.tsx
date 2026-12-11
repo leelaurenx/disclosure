@@ -130,24 +130,28 @@ export function CheckIn() {
             <PrivacyNote className="mt-1.5" />
           </section>
 
-          <section className="rounded-2xl bg-mint p-6 sm:p-7">
-            <h2 className="font-libre-caslon text-xl text-black">
-              {c.feedbackHeading}
-            </h2>
-            <p className="mt-1.5 text-sm text-gray-800">{c.feedbackSub}</p>
-            <div className="mt-4 flex gap-2.5">
-              {(["yes", "no"] as const).map((v) => (
-                <Button
-                  key={v}
-                  variant={checkIn.feedbackCall === v ? "primary" : "secondary"}
-                  size="md"
-                  onClick={() => setCheckIn({ feedbackCall: v })}
-                >
-                  {v === "yes" ? "Yes, I'm in" : "No thanks"}
-                </Button>
-              ))}
-            </div>
-          </section>
+          {c.feedbackHeading && (
+            <section className="rounded-2xl bg-mint p-6 sm:p-7">
+              <h2 className="font-libre-caslon text-xl text-black">
+                {c.feedbackHeading}
+              </h2>
+              {c.feedbackSub && (
+                <p className="mt-1.5 text-sm text-gray-800">{c.feedbackSub}</p>
+              )}
+              <div className="mt-4 flex gap-2.5">
+                {(["yes", "no"] as const).map((v) => (
+                  <Button
+                    key={v}
+                    variant={checkIn.feedbackCall === v ? "primary" : "secondary"}
+                    size="md"
+                    onClick={() => setCheckIn({ feedbackCall: v })}
+                  >
+                    {v === "yes" ? "Yes, I'm in" : "No thanks"}
+                  </Button>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
         <div className="mt-8 border-t border-sand/60 pt-6">
