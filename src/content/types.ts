@@ -145,6 +145,35 @@ export type Block =
       cta: { label: string; url: string };
     }
   | {
+      // "Gooey blobs" card — the list items rendered as soft, draggable blobs
+      // that merge and squash together. Colors are assigned automatically.
+      // Exploratory play; positions are not persisted.
+      type: "gooeyBlobs";
+      title: string;
+      optionalText?: string;
+      takeaway?: string;
+      items: { text: string }[];
+    }
+  | {
+      // "Battery sort" card — drag each item into one of three colour-coded
+      // batteries by intensity. Assignment is saved per block.
+      type: "batterySort";
+      title: string;
+      optionalText?: string;
+      takeaway?: string;
+      items: { id: string; label: string }[];
+      buckets: { id: string; label: string; tone: "low" | "mid" | "high" }[];
+    }
+  | {
+      // "Spoon budget" card — spend a fixed number of spoons across the day's
+      // activities. Selected activities are saved per block.
+      type: "spoonBudget";
+      title: string;
+      optionalText?: string;
+      total: number;
+      activities: { id: string; label: string; cost: number }[];
+    }
+  | {
       // The day's relevance rating, rendered as a numbered step in the sequence.
       type: "relevance";
     }

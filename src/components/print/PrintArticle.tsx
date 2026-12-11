@@ -293,6 +293,23 @@ function PrintBlock({
           </div>
         </Section>
       );
+    case "gooeyBlobs":
+      return (
+        <Section eyebrow={block.title} lead={block.optionalText}>
+          <ul className="flex list-disc flex-col gap-1.5 pl-5">
+            {block.items.map((it, i) => (
+              <li key={i} className="pdf-keep text-[15px] leading-relaxed text-black">
+                {it.text}
+              </li>
+            ))}
+          </ul>
+          {block.takeaway && <Takeaway>{block.takeaway}</Takeaway>}
+        </Section>
+      );
+    case "batterySort":
+      return <PrintBatterySort day={day} blockId={blockId} block={block} />;
+    case "spoonBudget":
+      return <PrintSpoonBudget day={day} blockId={blockId} block={block} />;
     case "checklist":
       return <PrintChecklist day={day} blockId={blockId} block={block} />;
     case "formList":
@@ -422,6 +439,115 @@ function PrintChecklist({
           {block.sharedFollowUp.link && <LinkItem link={block.sharedFollowUp.link} />}
         </div>
       )}
+    </Section>
+  );
+}
+
+function PrintBatterySort({
+  day,
+  blockId,
+  block,
+}: {
+  day: number;
+  blockId: string;
+  block: Extract<Block, { type: "batterySort" }>;
+}) {
+  const state = useCourseState();
+  let assign: Record<string, string> = {};
+  try {
+    assign = JSON.parse(state.answers[`${day}:${blockId}`] || "{}");
+  } catch {
+    assign = {};
+  }
+  const sorted = block.buckets.some((b) =>
+    block.items.some((it) => assign[it.id] === b.id),
+  );
+  return (
+    <Section eyebrow={block.title} lead={block.optionalText}>
+      {sorted ? (
+        <div className="flex flex-col gap-2.5">
+          {block.buckets.map((b) => {
+            const items = block.items.filter((it) => assign[it.id] === b.id);
+            if (items.length === 0) return null;
+            return (
+              <div key={b.id} className="pdf-keep flex flex-col gap-1">
+                <p className="text-[15px] font-semibold text-black">{b.label}</p>
+                <ul className="flex list-disc flex-col gap-1 pl-5">
+                  {items.map((it) => (
+                    <li key={it.id} className="text-[15px] leading-relaxed text-black">
+                      {it.label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <ul className="flex list-disc flex-col gap-1 pl-5">
+          {block.items.map((it) => (
+            <li key={it.id} className="text-[15px] leading-relaxed text-black">
+              {it.label}
+            </li>
+          ))}
+        </ul>
+      )}
+      {block.takeaway && <Takeaway>{block.takeaway}</Takeaway>}
+    </Section>
+  );
+}
+
+function PrintSpoonBudget({
+  day,
+  blockId,
+  block,
+}: {
+  day: number;
+  blockId: string;
+  block: Extract<Block, { type: "spoonBudget" }>;
+}) {
+  const state = useCourseState();
+  let selected: string[] = [];
+  try {
+    const raw = JSON.parse(state.answers[`${day}:${blockId}`] || "[]");
+    if (Array.isArray(raw)) selected = raw;
+  } catch {
+    selected = [];
+  }
+  const spent = block.activities
+    .filter((a) => selected.includes(a.id))
+    .reduce((s, a) => s + a.cost, 0);
+  return (
+    <Section eyebrow={block.title} lead={block.optionalText}>
+      <ul className="flex flex-col gap-2">
+        {block.activities.map((a) => {
+          const on = selected.includes(a.id);
+          return (
+            <li key={a.id} className="pdf-keep flex items-center gap-2">
+              {on ? (
+                <Check className="size-4 shrink-0 text-clover" strokeWidth={3} />
+              ) : (
+                <Square className="size-4 shrink-0 text-gray-400" />
+              )}
+              <span
+                className={cn(
+                  "text-[15px]",
+                  on ? "font-semibold text-black" : "text-gray-700",
+                )}
+              >
+                {a.label}
+              </span>
+              <span className="text-[13px] text-gray-500">
+                · {a.cost} {a.cost === 1 ? "spoon" : "spoons"}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-[15px] font-semibold text-black">
+        {spent} of {block.total} spoons spent
+        {spent > block.total ? ` — ${spent - block.total} over` : ""}
+      </p>
     </Section>
   );
 }

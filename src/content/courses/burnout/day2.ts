@@ -16,19 +16,20 @@ export const day2: Day = {
       plan: "Today, we'll look at some common early warning signs.",
     },
     {
-      type: "numberedList",
+      type: "checklist",
       title: "My early warning signs",
-      optionalText: "Check in with any that sound like you.",
-      items: [
-        { text: "I need longer to recover after plans" },
-        { text: "I'm more irritable or on edge" },
-        { text: "Sounds and lights bother me more" },
-        { text: "I avoid things I usually do" },
-        { text: "It's harder to start tasks" },
-        { text: "I have more shutdowns or meltdowns" },
-        { text: "Meals, sleep or showers start slipping" },
+      optionalText:
+        "Check any that sound like you — these become yours to watch for. It's OK if you're not sure yet.",
+      options: [
+        { id: "recover", label: "I need longer to recover after plans" },
+        { id: "irritable", label: "I'm more irritable or on edge" },
+        { id: "senses", label: "Sounds and lights bother me more" },
+        { id: "avoid", label: "I avoid things I usually do" },
+        { id: "start", label: "It's harder to start tasks" },
+        { id: "shutdown", label: "I have more shutdowns or meltdowns" },
+        { id: "basics", label: "Meals, sleep or showers start slipping" },
       ],
-      takeaway: "It's OK if you're not sure what your warning signs are.",
+      followUps: [],
     },
     {
       type: "formList",

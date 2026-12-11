@@ -16,15 +16,13 @@ export const day1: Day = {
       plan: "Today, we'll break down what autistic burnout is, and what it isn't.",
     },
     {
-      type: "numberedList",
+      type: "gooeyBlobs",
       title: "What is autistic burnout?",
       optionalText:
-        "Burnout can build when life's demands outweigh your energy and support for a long time. Burnout isn't laziness, and it isn't a character flaw.",
+        "Burnout can build when life's demands outweigh your energy and support for a long time. It isn't laziness, and it isn't a character flaw. Drag these six signs around — it can show up as any of them.",
       items: [
         { text: "Feeling exhausted, even after rest" },
-        {
-          text: "Everyday things, like starting tasks or making meals, take much more effort",
-        },
+        { text: "Everyday things take much more effort" },
         { text: "Sounds, lights or crowds bother you more than usual" },
         { text: "Needing more time alone" },
         { text: "Shutting down, or having more meltdowns" },

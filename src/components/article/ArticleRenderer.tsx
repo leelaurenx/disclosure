@@ -1,6 +1,9 @@
 import type { Block } from "../../content/types";
+import { BatterySortBlock } from "./BatterySortBlock";
 import { ChecklistBlock } from "./ChecklistBlock";
 import { FeaturedSessionBlock } from "./FeaturedSessionBlock";
+import { GooeyBlobsBlock } from "./GooeyBlobsBlock";
+import { SpoonBudgetBlock } from "./SpoonBudgetBlock";
 import { FillInExampleBlock } from "./FillInExampleBlock";
 import { FormListBlock } from "./FormListBlock";
 import { ReactionsPhoneBlock } from "./ReactionsPhoneBlock";
@@ -65,6 +68,28 @@ export function ArticleRenderer({ day, blocks }: { day: number; blocks: Block[] 
             return <ResourceListBlock key={i} block={block} step={label} />;
           case "featuredSession":
             return <FeaturedSessionBlock key={i} block={block} />;
+          case "gooeyBlobs":
+            return <GooeyBlobsBlock key={i} block={block} step={label} />;
+          case "batterySort":
+            return (
+              <BatterySortBlock
+                key={i}
+                day={day}
+                blockId={blockId}
+                block={block}
+                step={label}
+              />
+            );
+          case "spoonBudget":
+            return (
+              <SpoonBudgetBlock
+                key={i}
+                day={day}
+                blockId={blockId}
+                block={block}
+                step={label}
+              />
+            );
           case "relevance":
             return <RelevanceRating key={i} day={day} step={label} />;
           case "tip":
