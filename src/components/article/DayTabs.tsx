@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { useCourse } from "../../content/CourseContext";
+import { useCourse, useCoursePath } from "../../content/CourseContext";
 import { cn } from "../../lib/cn";
 import { useCourseState } from "../../store/useCourseState";
 
@@ -21,7 +21,7 @@ export function DayTabs({
   showChecks?: boolean;
 }) {
   const course = useCourse();
-  const base = `/${course.slug}`;
+  const base = useCoursePath();
   const { completed } = useCourseState();
   const layoutId = React.useId();
   const scrollerRef = React.useRef<HTMLDivElement>(null);

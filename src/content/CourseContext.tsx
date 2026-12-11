@@ -3,18 +3,27 @@ import { Navigate, useParams } from "react-router-dom";
 import { courseBySlug, type Course } from "./courses";
 import { activateCourse } from "../store/useCourseState";
 
-// Resolves the `:course` URL segment to a Course and makes it available to every
-// page/component via useCourse(). Also points the localStorage-backed store at
-// that course's namespace, synchronously, before children render — so answers
-// stay isolated per course. An unknown slug falls back to the dev index.
-const CourseCtx = React.createContext<Course | null>(null);
+// Resolves the active course and makes it available via useCourse(), and the
+// base path for in-app links via useCoursePath(). In the multi-course dev app
+// the course comes from the `:course` URL segment and links are prefixed with
+// `/<slug>`; in a single-course deployment a fixed `slug` is passed, the course
+// is mounted at the site root, and links are root-relative (empty base path).
+// Also points the localStorage-backed store at the course's namespace,
+// synchronously, before children render — so answers stay isolated per course.
+type CourseContextValue = { course: Course; basePath: string };
+const CourseCtx = React.createContext<CourseContextValue | null>(null);
 
-export function CourseProvider({ children }: { children: React.ReactNode }) {
-  const { course: slug } = useParams();
+export function CourseProvider({
+  slug: fixedSlug,
+  children,
+}: {
+  slug?: string;
+  children: React.ReactNode;
+}) {
+  const params = useParams();
+  const slug = fixedSlug ?? params.course;
   const course = courseBySlug(slug);
 
-  // Activate the store namespace during render, before any child reads state.
-  // useMemo keeps it to once per storage key.
   const storageKey = course?.storageKey;
   React.useMemo(() => {
     if (storageKey) activateCourse(storageKey);
@@ -22,13 +31,29 @@ export function CourseProvider({ children }: { children: React.ReactNode }) {
 
   if (!course) return <Navigate to="/" replace />;
 
-  return <CourseCtx.Provider value={course}>{children}</CourseCtx.Provider>;
+  const basePath = fixedSlug != null ? "" : `/${course.slug}`;
+
+  return (
+    <CourseCtx.Provider value={{ course, basePath }}>
+      {children}
+    </CourseCtx.Provider>
+  );
+}
+
+function useCourseContext(): CourseContextValue {
+  const ctx = React.useContext(CourseCtx);
+  if (!ctx) {
+    throw new Error("useCourse must be used within a CourseProvider");
+  }
+  return ctx;
 }
 
 export function useCourse(): Course {
-  const course = React.useContext(CourseCtx);
-  if (!course) {
-    throw new Error("useCourse must be used within a CourseProvider");
-  }
-  return course;
+  return useCourseContext().course;
+}
+
+/** In-app link prefix for the active course: `/<slug>` in the multi-course dev
+ *  app, or `""` in a single-course deployment where the course is at the root. */
+export function useCoursePath(): string {
+  return useCourseContext().basePath;
 }

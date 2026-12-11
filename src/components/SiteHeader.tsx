@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useCourse } from "../content/CourseContext";
+import { useCoursePath } from "../content/CourseContext";
 import { asset } from "../lib/asset";
 
 // Prosper design-system NavHeader — "restricted" (EmptyNavHeader) variant
@@ -10,12 +10,12 @@ import { asset } from "../lib/asset";
 // content width so the logo lines up with the article's left gutter. The logo
 // links to the course's own entry point only — never to the other course.
 export function SiteHeader() {
-  const course = useCourse();
+  const base = useCoursePath();
   return (
     <nav className="border-b border-sand bg-eggshell">
       <div className="mx-auto flex h-12 w-full max-w-[1200px] items-center px-5 sm:h-16 sm:px-8">
         <Link
-          to={`/${course.slug}/day/1`}
+          to={`${base}/day/1`}
           aria-label="Prosper Health"
           className="flex items-center"
         >

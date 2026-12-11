@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
-import { useCourse } from "../content/CourseContext";
+import { useCourse, useCoursePath } from "../content/CourseContext";
 import { FormTextarea } from "../ds/FormTextarea";
 import { Button } from "../ds/Button";
 import { cn } from "../lib/cn";
@@ -49,6 +49,7 @@ function Chips({
 
 export function CheckIn() {
   const course = useCourse();
+  const base = useCoursePath();
   const state = useCourseState();
   const { checkIn } = state;
   const c = course.checkIn;
@@ -151,7 +152,7 @@ export function CheckIn() {
 
         <div className="mt-8 border-t border-sand/60 pt-6">
           <Button asChild variant="tertiary" size="md">
-            <Link to={`/${course.slug}/day/1`}>Back to the course</Link>
+            <Link to={`${base}/day/1`}>Back to the course</Link>
           </Button>
         </div>
       </main>

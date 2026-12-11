@@ -6,7 +6,7 @@ import { ArticleRenderer } from "../components/article/ArticleRenderer";
 import { DayTabs } from "../components/article/DayTabs";
 import { IntroModal } from "../components/IntroModal";
 import { SiteHeader } from "../components/SiteHeader";
-import { useCourse } from "../content/CourseContext";
+import { useCourse, useCoursePath } from "../content/CourseContext";
 import { getDay, getMeta, type Course } from "../content/courses";
 import { asset } from "../lib/asset";
 import { downloadDaysPdf } from "../lib/downloadPdf";
@@ -21,7 +21,7 @@ export function DayPage({ intro = false }: { intro?: boolean }) {
   const day = params.day ? Number(params.day) : 1;
   const meta = getMeta(course, day);
   const content = getDay(course, day);
-  const base = `/${course.slug}`;
+  const base = useCoursePath();
   const totalDays = course.meta.length;
   const bottomRef = React.useRef<HTMLDivElement>(null);
 
