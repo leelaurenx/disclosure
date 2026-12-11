@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { courseMeta } from "../../content";
+import { useCourse } from "../../content/CourseContext";
 import { cn } from "../../lib/cn";
 import { useCourseState } from "../../store/useCourseState";
 
@@ -20,6 +20,8 @@ export function DayTabs({
   current: number;
   showChecks?: boolean;
 }) {
+  const course = useCourse();
+  const base = `/${course.slug}`;
   const { completed } = useCourseState();
   const layoutId = React.useId();
   const scrollerRef = React.useRef<HTMLDivElement>(null);
@@ -39,14 +41,14 @@ export function DayTabs({
       ref={scrollerRef}
       className="no-scrollbar flex w-full max-w-full gap-2 overflow-x-auto rounded-tl-md rounded-tr-md bg-beige px-2 pt-2"
     >
-      {courseMeta.map((m) => {
+      {course.meta.map((m) => {
         const active = m.day === current;
         const done = showChecks && completed.includes(m.day);
         return (
           <Link
             key={m.day}
             ref={active ? activeRef : undefined}
-            to={`/day/${m.day}`}
+            to={`${base}/day/${m.day}`}
             className={cn(
               "relative flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-tl-md rounded-tr-md px-3 py-2 font-figtree text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:min-h-10",
               active ? "text-black" : "text-gray-800 hover:bg-suede",

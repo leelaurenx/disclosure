@@ -172,3 +172,12 @@ export type Day = {
   hero?: string;
   blocks: Block[];
 };
+
+/** Course-map entry: the title/date/tab label for a day, independent of its
+ * (possibly not-yet-authored) article content. */
+export type DayMeta = {
+  day: number;
+  dateLabel: string;
+  title: string;
+  tabTitle: string;
+};

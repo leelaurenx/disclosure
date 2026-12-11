@@ -4,8 +4,9 @@ import { createRoot } from "react-dom/client";
 // @ts-expect-error no type declarations
 import html2pdf from "html2pdf.js/dist/html2pdf.bundle.min.js";
 import { PrintArticle } from "../components/print/PrintArticle";
+import type { Course } from "../content/courses";
 
-function PdfDoc({ days }: { days: number[] }) {
+function PdfDoc({ course, days }: { course: Course; days: number[] }) {
   return (
     <div
       className="pdf-export font-figtree"
@@ -14,7 +15,7 @@ function PdfDoc({ days }: { days: number[] }) {
       {days.map((d, i) => (
         <React.Fragment key={d}>
           {i > 0 && <div className="html2pdf__page-break" />}
-          <PrintArticle day={d} />
+          <PrintArticle course={course} day={d} />
         </React.Fragment>
       ))}
     </div>
@@ -37,7 +38,7 @@ async function waitForImages(root: HTMLElement) {
 
 // Render the days off-screen and return a configured html2pdf worker plus a
 // cleanup fn. Shared by the download and the (dev-only) data-URI builders.
-async function buildWorker(days: number[], filename: string) {
+async function buildWorker(course: Course, days: number[], filename: string) {
   const host = document.createElement("div");
   host.style.position = "fixed";
   host.style.left = "-10000px";
@@ -46,7 +47,7 @@ async function buildWorker(days: number[], filename: string) {
   document.body.appendChild(host);
 
   const root = createRoot(host);
-  root.render(<PdfDoc days={days} />);
+  root.render(<PdfDoc course={course} days={days} />);
 
   // Let React paint, then wait for fonts and images before the capture.
   await new Promise((r) => requestAnimationFrame(() => r(null)));
@@ -95,8 +96,12 @@ async function buildWorker(days: number[], filename: string) {
  * this device's saved answers, rasterised, and saved straight to the file. All
  * data stays local.
  */
-export async function downloadDaysPdf(days: number[], filename: string) {
-  const { worker, cleanup } = await buildWorker(days, filename);
+export async function downloadDaysPdf(
+  course: Course,
+  days: number[],
+  filename: string,
+) {
+  const { worker, cleanup } = await buildWorker(course, days, filename);
   try {
     await worker.save();
   } finally {

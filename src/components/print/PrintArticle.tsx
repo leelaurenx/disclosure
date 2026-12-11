@@ -17,8 +17,8 @@ import {
   Utensils,
   VenetianMask,
 } from "lucide-react";
-import { getDay, getMeta, type DayMeta } from "../../content";
-import type { Block, FormIcon, QuizFollowUp, ResourceLink } from "../../content/types";
+import { getDay, getMeta, type Course } from "../../content/courses";
+import type { Block, DayMeta, FormIcon, QuizFollowUp, ResourceLink } from "../../content/types";
 import { asset } from "../../lib/asset";
 import { cn } from "../../lib/cn";
 import { useCourseState } from "../../store/useCourseState";
@@ -48,9 +48,9 @@ const ICONS: Record<FormIcon, typeof UserRound> = {
 
 const OPTIONAL = new Set(["resourceList", "additionalReading"]);
 
-export function PrintArticle({ day }: { day: number }) {
-  const meta = getMeta(day);
-  const content = getDay(day);
+export function PrintArticle({ course, day }: { course: Course; day: number }) {
+  const meta = getMeta(course, day);
+  const content = getDay(course, day);
   if (!meta || !content) return null;
 
   return (

@@ -1,4 +1,4 @@
-import type { Day } from "./types";
+import type { Day } from "../../types";
 
 // Exact Prosper Health blog articles referenced in the course content document.
 const URLS = {
