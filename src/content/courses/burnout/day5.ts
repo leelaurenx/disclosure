@@ -115,7 +115,7 @@ export const day5: Day = {
           link: {
             label: "Prosper Health Discord community",
             category: "Community",
-            comingSoon: true,
+            url: L.discord,
           },
         },
         {
