@@ -1,8 +1,38 @@
 import * as React from "react";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, Check, ChevronRight, Copy } from "lucide-react";
 import type { Block } from "../../content/types";
 import { cn } from "../../lib/cn";
+import { Button } from "../../ds/Button";
 import { SectionCard, SectionHeading, TakeawayStrip } from "./primitives";
+
+// Copy text to the clipboard, entirely client-side. Prefers the async
+// Clipboard API and falls back to a hidden textarea + execCommand for
+// older/insecure contexts. Returns whether the copy succeeded.
+async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to the legacy path below.
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    ta.style.pointerEvents = "none";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
 
 const AVATAR_COLORS = [
   "bg-clover",
@@ -24,7 +54,22 @@ export function ReactionsPhoneBlock({
   step?: string;
 }) {
   const [active, setActive] = React.useState<number | null>(null);
+  const [copied, setCopied] = React.useState<number | null>(null);
   const contact = active !== null ? block.contacts[active] : null;
+
+  const copyTimer = React.useRef<ReturnType<typeof setTimeout>>();
+  React.useEffect(() => () => clearTimeout(copyTimer.current), []);
+
+  const handleCopy = async (text: string, i: number) => {
+    const ok = await copyToClipboard(text);
+    if (!ok) return; // Copy unavailable; nothing ever leaves the page.
+    setCopied(i);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(null), 1500);
+  };
+
+  // Reset any "copied" state when switching conversations.
+  React.useEffect(() => setCopied(null), [active]);
 
   return (
     <SectionCard border="sand">
@@ -67,11 +112,24 @@ export function ReactionsPhoneBlock({
             </p>
             <div className="flex flex-col items-end gap-2">
               {contact.replies.map((reply, i) => (
-                <div
-                  key={i}
-                  className="max-w-[88%] rounded-2xl rounded-br-sm border border-royal/40 bg-white px-3.5 py-2 text-[15px] leading-snug text-royal"
-                >
-                  {reply}
+                <div key={i} className="flex max-w-[88%] items-end gap-1.5">
+                  <Button
+                    variant="tertiary"
+                    size="sm"
+                    iconOnly
+                    onClick={() => handleCopy(reply, i)}
+                    aria-label={copied === i ? "Copied" : "Copy message"}
+                    className="shrink-0 self-end"
+                  >
+                    {copied === i ? (
+                      <Check className="size-4" />
+                    ) : (
+                      <Copy className="size-4" />
+                    )}
+                  </Button>
+                  <div className="rounded-2xl rounded-br-sm bg-royal px-3.5 py-2 text-[15px] leading-snug text-white">
+                    {reply}
+                  </div>
                 </div>
               ))}
             </div>
