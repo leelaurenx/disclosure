@@ -106,8 +106,11 @@ export function FormListBlock({
           }
 
           return (
-            <div key={row.id} className="flex items-center gap-2">
-              <div className="flex-1">
+            <div
+              key={row.id}
+              className="flex flex-wrap items-center gap-2 sm:flex-nowrap"
+            >
+              <div className="min-w-0 flex-1">
                 <p className="text-base leading-[22px] text-black">{row.prompt}</p>
                 {row.example && (
                   <p className="mt-0.5 text-sm italic leading-5 text-gray-700">
@@ -117,7 +120,7 @@ export function FormListBlock({
               </div>
               {badge}
               <input
-                className={`${INPUT_CLASS} h-10 flex-1`}
+                className={`${INPUT_CLASS} h-10 basis-full sm:flex-1 sm:basis-0`}
                 placeholder={row.placeholder ?? "Type your answer"}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
