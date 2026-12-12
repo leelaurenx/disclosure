@@ -71,11 +71,13 @@ export const day7: Day = {
           label: "Prosper's Discord community, meet other Prosper clients",
           note: "Open invite to the Prosper community.",
           url: EXTERNAL.discord,
+          thumb: "/img/discord.svg",
         },
         {
           label: "Therapy with a Prosper therapist who understands autism",
           note: "See therapists and book a first session.",
           url: PROSPER.scheduleTherapy,
+          thumb: "/img/therapy.svg",
         },
       ],
     },

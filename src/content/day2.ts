@@ -98,6 +98,7 @@ export const day2: Day = {
             label: "Prosper Health Discord",
             note: "Meet other Prosper clients.",
             url: EXTERNAL.discord,
+            thumb: "/img/discord.svg",
           },
         },
         {
