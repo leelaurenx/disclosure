@@ -109,6 +109,7 @@ export const day6: Day = {
           label: "Request a letter of accommodation from your Prosper account",
           note: "Opens in your Prosper client portal (available to eligible clients).",
           url: PROSPER.accommodationLetter,
+          thumb: "/img/letter.svg",
         },
       ],
     },

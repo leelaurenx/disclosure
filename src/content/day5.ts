@@ -140,6 +140,7 @@ export const day5: Day = {
           label: "Practice a future conversation with Percy",
           note: "Opens in your Prosper client portal.",
           url: PROSPER.percyPractice,
+          thumb: "/img/percy.png",
         },
       },
     },
